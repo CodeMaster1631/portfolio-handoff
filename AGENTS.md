@@ -1,0 +1,11 @@
+# Portfolio implementation instructions
+- Use Next.js App Router, TypeScript, Tailwind CSS and semantic accessible HTML. Keep the approved Figma V2 layout and spacing; do not redesign.
+- Use Inter for body/headings, DM Sans for secondary labels and dates. Use design-tokens.json. Buttons hug contents, desktop horizontal padding 16px; preserve comfortable touch targets.
+- Read DESIGN.md and inspect all five Figma frames via the connected Figma integration before implementing. If unavailable, use user-provided exported PNGs and report the limitation.
+- Build routes `/`, `/work`, `/work/[slug]`. Use reusable components for navigation, buttons, education milestones, skill groups, project cards, video and contact form.
+- Keep content in typed data files. Do not invent achievements, metrics, hobbies, social links, video IDs, project URLs or photos. Mark placeholders clearly.
+- Homepage nav: Journey, My profile, Technical skills, My work, Contact me. No spotlight nav item. Home section anchors and cross-page navigation must work; mobile menu accessible. Spotlight is in hero, video 16:9, click-to-play, no autoplay. Desktop goal: video visible above fold; mobile: directly after introduction.
+- Implement project category filtering and reusable detail template. Only spotlight detail content is designed in Figma; other detail pages must use available factual information.
+- Contact form: name, email, subject, message; client/server validation, accessible errors, rate limiting/spam protection. Use configurable server-side email delivery; never expose secrets or show success without actual delivery. If not configured, show a clear disabled/configuration state.
+- Add SEO metadata, keyboard focus, reduced-motion handling, responsive layout, meaningful alt text, and test at 390px, 768px, 1440px. Avoid horizontal overflow. Use the same visuals as approved V2, not V1.
+- Run lint, type checks and production build. Use browser screenshots to compare against Figma; report differences and missing content. Do not deploy without approval.

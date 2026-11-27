@@ -1,0 +1,22 @@
+# Portfolio implementation
+
+- [x] Review all five V2 screenshots, the written handoff, and the design tokens.
+- [x] Create the Next.js, TypeScript, and Tailwind project.
+- [x] Build the responsive homepage, shared navigation, and layout.
+- [x] Build the typed catalog, matching filters, and reusable detail pages.
+- [x] Add configurable contact delivery and a configurable spotlight video.
+- [x] Verify lint, types, the production build, and browser behavior at 390px, 768px, and 1440px.
+- [x] Verify client validation, provider failure, acceptance, and rate limiting with a simulated provider.
+- [x] Document local setup and pending content.
+- [x] Add the supplied YouTube recording at 1:12 and a custom player for a direct video file.
+- [x] Verify the custom controls with a local video fixture and check the timestamped YouTube embed.
+- [x] Connect the supplied WebM and verify playback on the homepage and featured project page.
+- [x] Move the controls inside the player and verify the overlay on desktop and mobile.
+- [x] Add idle auto-hide and verify pointer reveal, pause, and keyboard focus.
+- [x] Update the hero introduction from the supplied reference and verify its responsive layout.
+- [x] Reduce the hero text with one scale setting and use DM Sans for secondary text.
+- [x] Add the Featured project badge and Spotlight heading, and verify the visible controls below the video.
+- [x] Style the Spotlight summary with topic badges and verify the project and YouTube links.
+- [ ] Add the portrait, résumé, hobbies, links, and project screenshots when available.
+- [x] Set the Outlook recipient and Resend test sender in the ignored local environment.
+- [ ] Add the Resend key and test Outlook inbox delivery.
