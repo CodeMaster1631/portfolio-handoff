@@ -38,7 +38,7 @@ export default async function HomePage() {
           <p className="hero-tagline">{profile.hero.tagline}</p>
           <p className="hero-description">{profile.hero.description}</p>
           <div className="hero-actions">
-            <ButtonLink href="/work">Explore my work<Arrow /></ButtonLink>
+            <ButtonLink href="/work">Explore my work</ButtonLink>
             {profile.resume ? (
               <ButtonLink variant="secondary" href={profile.resume}>Résumé <span aria-hidden="true">↓</span></ButtonLink>
             ) : (

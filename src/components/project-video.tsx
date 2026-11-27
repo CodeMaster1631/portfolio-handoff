@@ -42,29 +42,42 @@ function YouTubeVideo({ id, start }: { id: string; start: number }) {
   const [showPlayer, setShowPlayer] = useState(false);
 
   return (
-    <div className="video-panel">
-      {showPlayer ? (
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${id}?start=${start}&autoplay=1`}
-          title={title}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-        />
-      ) : (
-        <VideoPoster label="Project demo · YouTube" onPlay={() => setShowPlayer(true)} />
-      )}
+    <div className="video-frame">
+      <VideoTitleBar />
+      <div className="video-panel">
+        {showPlayer ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${id}?start=${start}&autoplay=1`}
+            title={title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        ) : (
+          <VideoPoster onPlay={() => setShowPlayer(true)} />
+        )}
+      </div>
     </div>
   );
 }
 
-function VideoPoster({ label, onPlay }: { label: string; onPlay: () => void }) {
+function VideoTitleBar() {
+  return (
+    <div className="video-titlebar">
+      <span className="video-window-dots" aria-hidden="true">
+        <span /><span /><span />
+      </span>
+      <span>Project Demo</span>
+    </div>
+  );
+}
+
+function VideoPoster({ onPlay }: { onPlay: () => void }) {
   return (
     <>
       <ProjectArt kind="pulse" />
       <button className="video-play" type="button" aria-label="Play the cardiac monitoring demo" onClick={onPlay}>
         <VideoIcon name="play" />
       </button>
-      <span className="video-caption">{label}</span>
     </>
   );
 }
@@ -163,6 +176,7 @@ function HostedVideo({ source }: { source: string }) {
 
   return (
     <div className="video-frame" ref={attachFrame}>
+      <VideoTitleBar />
       <div className="video-panel">
         <video
           className="hosted-video"
@@ -185,7 +199,7 @@ function HostedVideo({ source }: { source: string }) {
             <ProjectArt kind="pulse" />
             <p className="video-caption" role="status">Video unavailable here. Watch it on YouTube below.</p>
           </>
-        ) : !started && <VideoPoster label="Project demo" onPlay={playFromPoster} />}
+        ) : !started && <VideoPoster onPlay={playFromPoster} />}
       </div>
       {!failed && (
         <div className="video-controls" role="group" aria-label="Video controls">

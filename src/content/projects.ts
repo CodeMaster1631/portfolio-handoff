@@ -27,7 +27,7 @@ export const spotlightTopics = ["Hyperledger Fabric", "Deep learning", "Healthca
 
 export const spotlight: Project = {
   slug: "blockchain-based-cardiac-monitoring",
-  title: "Blockchain-based cardiac monitoring",
+  title: "Blockchain-based Cardiac Monitoring System",
   categories: ["software", "ai-ml"],
   tags: ["Blockchain", "Deep learning"],
   tools: ["Hyperledger Fabric", "CNN", "Autoencoder"],
