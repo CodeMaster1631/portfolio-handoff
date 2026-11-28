@@ -11,18 +11,17 @@ export function ContactSection() {
 
   return (
     <section className="home-section" id="contact" aria-labelledby="contact-title">
-      <header>
-        <p className="section-badge">Let’s connect</p>
-        <h2 className="section-title" id="contact-title">Contact me<span>.</span></h2>
-      </header>
       <div className="contact-grid">
         <div className="contact-copy">
-          <h3>Have something in mind? <span>Let’s talk.</span></h3>
+          <header>
+            <p className="contact-eyebrow">Let’s connect</p>
+            <h2 className="section-title" id="contact-title">Contact me<span>.</span></h2>
+          </header>
           <p className="section-intro">
-            Whether it’s an opportunity, a collaboration, or just a hello, I’d love to hear from you.
+            Have something in mind? Whether it’s an opportunity, a collaboration, or just a hello, I’d love to hear from you.
           </p>
           <div className="contact-direct">
-            <h4>Reach me directly</h4>
+            <h3>Reach me directly</h3>
             <address className="contact-details">
               <a href={`mailto:${email}`}><Mail size={19} aria-hidden="true" />{email}</a>
               <p><MapPin size={19} aria-hidden="true" />{location}</p>

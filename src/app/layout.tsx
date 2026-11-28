@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/dm-sans";
+import { FloatingNavigation } from "@/components/floating-navigation";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
+import { StickyHeader } from "@/components/sticky-header";
 import { profile } from "@/content/profile";
 import { designStyle } from "@/lib/design-style";
 import { getSiteUrl } from "@/lib/site-config";
@@ -22,9 +24,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" style={designStyle}>
       <body>
         <a href="#main-content" className="skip-link">Skip to content</a>
-        <SiteHeader />
+        <StickyHeader><SiteHeader /></StickyHeader>
         <main id="main-content" tabIndex={-1}>{children}</main>
         <SiteFooter />
+        <FloatingNavigation />
       </body>
     </html>
   );

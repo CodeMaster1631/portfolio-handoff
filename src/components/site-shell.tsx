@@ -1,25 +1,18 @@
 import { ArrowDown, ArrowUp, Heart, Mail } from "lucide-react";
 import Link from "next/link";
+import { headerNavigation, sectionNavigation } from "@/content/navigation";
 import { profile } from "@/content/profile";
 import { Arrow } from "./arrow";
 import { MobileNavigation } from "./mobile-navigation";
 
-const navigation = [
-  { label: "Journey", href: "/#journey" },
-  { label: "Profile", href: "/#profile", footerLabel: "My profile" },
-  { label: "Technical Skills", href: "/#technical-skills", footerLabel: "Technical skills" },
-  { label: "My Work", href: "/work", footerLabel: "My work", footerHref: "/#my-work" },
-  { label: "Contact me", href: "/#contact" },
-];
-
 export function SiteHeader() {
   return (
-    <header className="frame site-header" id="top">
+    <header className="frame site-header">
       <Link className="wordmark" href="/" aria-label="Apurva Bhavsar home">
         ab<span>.</span>
       </Link>
       <nav className="desktop-nav" aria-label="Main navigation">
-        {navigation.map(({ label, href }) => (
+        {headerNavigation.map(({ label, href }) => (
           <Link key={href} href={href} className={href === "/#contact" ? "button primary" : undefined}>
             {label}{href === "/work"}
           </Link>
@@ -27,7 +20,7 @@ export function SiteHeader() {
       </nav>
       <div className="mobile-controls">
         <Link href="/#contact" className="button primary">Contact me</Link>
-        <MobileNavigation links={navigation} />
+        <MobileNavigation links={headerNavigation} />
       </div>
     </header>
   );
@@ -63,8 +56,8 @@ export function SiteFooter() {
         <nav className="footer-links" aria-labelledby="footer-navigation">
           <h2 className="eyebrow" id="footer-navigation">Navigation</h2>
           <ul>
-            {navigation.map(({ label, href, footerLabel, footerHref }) => (
-              <li key={href}><Link href={footerHref ?? href}>{footerLabel ?? label}</Link></li>
+            {sectionNavigation.map(({ label, href }) => (
+              <li key={href}><Link href={href}>{label}</Link></li>
             ))}
           </ul>
         </nav>

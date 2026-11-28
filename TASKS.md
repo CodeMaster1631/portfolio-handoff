@@ -28,10 +28,14 @@
 - [x] Keep alternating homepage headings on widescreen and align them left on narrower screens.
 - [x] Redesign project detail pages with project facts, media, section navigation, technology cards, and related work.
 - [x] Add the six randomized Computer Science Series loading screens from FigCraft.
+- [x] Add floating section navigation with scroll-based highlighting and keyboard dismissal.
+- [x] Fade the header navigation into the top-right floating button and let visitors move it.
+- [x] Use an animated sticky header on wider screens and keep the draggable menu on mobile.
 - [x] Redesign the Contact me section with topic choices, direct contact details, and a responsive form panel.
 - [x] Add sending, success, and retry states to the contact form.
 - [x] Integrate Turnstile verification and a persistent Redis contact rate limit.
 - [x] Show contact verification, retry, and server-timed rate-limit states.
+- [x] Redesign the contact verification states with timed recovery and a single status for CAPTCHA errors.
 - [ ] Configure production Turnstile and Upstash credentials and test a Vercel preview.
 - [x] Redesign the shared footer with section navigation, external links, and a heart credit.
 - [ ] Add certificate images and credential URLs when available.

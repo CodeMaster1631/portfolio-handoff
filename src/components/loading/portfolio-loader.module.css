@@ -1,0 +1,109 @@
+.screen {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--background);
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+
+.layout {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100%;
+  padding: clamp(22px, 2.8vw, 40px) clamp(24px, 4.45vw, 64px);
+}
+
+.header, .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: clamp(.625rem, .9vw, .8125rem);
+  text-transform: uppercase;
+}
+
+.header > :last-child { text-align: end; }
+.footer > :last-child { flex-shrink: 0; }
+.wordmark { color: var(--ink); font-size: clamp(1.75rem, 3vw, 2.5rem); text-transform: none; }
+
+.content {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding-block: 24px;
+  text-align: center;
+}
+
+.content svg {
+  display: block;
+  width: min(100%, 624px);
+  height: auto;
+}
+
+.metadata { margin-top: clamp(22px, 3.1vw, 42px); }
+.category, .formula, .title span { color: var(--accent); }
+
+.category {
+  font-size: clamp(.6875rem, 1.05vw, .875rem);
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 7px;
+  color: var(--ink);
+  font: 750 clamp(1.875rem, 4.2vw, 3rem)/1.1 var(--body-font);
+  letter-spacing: -.045em;
+}
+
+.formula {
+  margin-top: 11px;
+  font-size: clamp(.8125rem, 1.35vw, 1.125rem);
+}
+
+.description {
+  max-width: 48rem;
+  margin-top: 6px;
+  font: clamp(.9375rem, 1.4vw, 1.125rem)/1.4 var(--body-font);
+  text-wrap: balance;
+}
+
+.progress {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-top: clamp(26px, 3vw, 38px);
+  font-size: clamp(.625rem, .95vw, .8125rem);
+  text-transform: uppercase;
+}
+
+.track {
+  width: min(9rem, 100%);
+  height: 2px;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.track::before {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: var(--accent);
+  content: "";
+  animation: load-track 1.25s ease-in-out infinite alternate;
+}
+
+@keyframes load-track {
+  from { transform: translateX(0); }
+  to { transform: translateX(150%); }
+}
+
+@media (max-width: 767px) {
+  .content svg { width: min(100% - 28px, 480px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track::before { animation: none; transform: translateX(75%); }
+}

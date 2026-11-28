@@ -21,6 +21,10 @@ npm run dev
 
 Open the local URL printed by Next.js. To check a change, run `npm run lint`, `npm run typecheck`, and `npm run build`. Run `npm start` to serve the production build.
 
+## Toggle animated loading screens
+
+Set `ENABLE_ROUTE_LOADERS=false` in `.env.local` to hide the animated loading screens on the homepage, work catalog, and project pages. Set it to `true` or leave it unset to show a randomly selected design when a route needs time to load. Restart `npm run dev` after editing the file. On Vercel, set the variable for Preview or Production and redeploy so pre-rendered pages pick up the change.
+
 ## Update content
 
 - Add a record to `src/content/projects.ts` with a unique URL-friendly slug, one or more category keys, a short factual summary, and an illustration. The catalog, filters, detail route, and sitemap use that same list. Add section text, screenshots, or links as they become available.
@@ -99,7 +103,9 @@ For automatic updates, connect the GitHub repository to this Vercel project. Und
 ### Test the form locally
 
 1. Copy `.env.example` to `.env.local` if you do not already have it. Use a test Redis database and restart `npm run dev` after changing variables. Local development uses the loopback IP for the rate limit when no trusted proxy header is configured.
-2. Use Cloudflare’s passing test site key `1x00000000000000000000AA` with the passing test secret `1x0000000000000000000000000000000AA`. Test keys work under local `npm run dev`, which accepts the dummy verification hostname. For a failure after clicking Send, keep that site key and use the already-redeemed test secret `3x0000000000000000000000000000000AA`. Confirm that the inline error appears, the widget requests a fresh token, and the draft stays filled in. Use the interactive test site key `3x00000000000000000000FF` with the passing secret to check the challenge on mobile. [Cloudflare test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/)
+2. Use Cloudflare’s passing test site key `1x00000000000000000000AA` with the passing test secret `1x0000000000000000000000000000000AA`. Test keys work under local `npm run dev`, which accepts the dummy verification hostname. For a failure after clicking Send, keep that site key and use the already-redeemed test secret `3x0000000000000000000000000000000AA`. Confirm that the verification card shows the failure, Retry verification starts a new check, and the draft stays filled in. A fresh successful check should replace the previous error. Use the interactive test site key `3x00000000000000000000FF` with the passing secret to check the challenge on mobile. [Cloudflare test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/)
 3. To test delivery, use a Resend test setup and a recipient you control. With `CONTACT_FROM=onboarding@resend.dev`, Resend’s test sender requires the recipient to match the account email. Verify that the success card appears after acceptance and check the inbox separately. With a fresh test database and passing keys, send three submissions, then confirm a fourth from the same IP shows the rate-limit error. Test real hostname and action validation in a preview deployment with real Turnstile keys. [Resend test sender](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain)
+
+The verification card shows a delay notice at 5 seconds and offers recovery at 20 seconds. It reports failure if an attempt takes 45 seconds or Cloudflare returns an error. Change these interface thresholds in `verificationTiming` in `src/components/contact-turnstile.tsx`. The thresholds are independent of Turnstile token expiry and the server’s sending limit.
 
 See [TASKS.md](TASKS.md) for verification status and pending content.

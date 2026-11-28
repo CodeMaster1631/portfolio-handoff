@@ -1,0 +1,127 @@
+.viewport {
+  position: fixed;
+  z-index: 15;
+  inset: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.floating {
+  --button-size: 56px;
+  --card-gap: 10px;
+  --motion-duration: 240ms;
+  position: absolute;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px) scale(.9);
+  transition: opacity var(--motion-duration) ease-out, transform var(--motion-duration) ease-out,
+    visibility 0s linear var(--motion-duration);
+}
+
+.floating[data-visible="true"] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition-delay: 0s;
+}
+
+:global(body:has([data-route-loader])) .floating { display: none; }
+
+.toggle {
+  display: grid;
+  width: var(--button-size);
+  height: var(--button-size);
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 14px rgb(24 24 24 / .14);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.floating[data-dragging="true"] .toggle { cursor: grabbing; }
+
+.toggle svg {
+  grid-area: 1 / 1;
+  transition: opacity var(--motion-duration) ease-out, transform var(--motion-duration) ease-out;
+}
+
+.menuIcon { opacity: 1; transform: rotate(0) scale(1); }
+.closeIcon { opacity: 0; transform: rotate(-35deg) scale(.85); }
+.toggle[aria-expanded="true"] .menuIcon { opacity: 0; transform: rotate(35deg) scale(.85); }
+.toggle[aria-expanded="true"] .closeIcon { opacity: 1; transform: rotate(0) scale(1); }
+
+.card {
+  position: absolute;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  border: 1px solid #e8e8e5;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 6px 22px rgb(24 24 24 / .1);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px) scale(.97);
+  transform-origin: bottom right;
+  transition: opacity var(--motion-duration) ease-out, transform var(--motion-duration) ease-out,
+    visibility 0s linear var(--motion-duration);
+}
+
+.card[data-side="above"] { bottom: calc(100% + var(--card-gap)); }
+.card[data-side="below"] {
+  top: calc(100% + var(--card-gap));
+  transform: translateY(-8px) scale(.97);
+  transform-origin: top right;
+}
+
+.card[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition-delay: 0s;
+}
+
+.card a {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font: 550 .9375rem/1.35 var(--body-font);
+}
+
+.card a:hover, .card a:focus-visible { background: var(--surface); }
+.card a:focus-visible { outline-offset: -2px; }
+.card a[aria-current] { color: var(--accent); }
+.card a[aria-current]::after {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+@media (max-width: 767px) {
+  .card a { min-height: 44px; }
+}
+
+@media (min-width: 768px) {
+  .viewport { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating, .card, .toggle svg {
+    transition: none;
+  }
+}
