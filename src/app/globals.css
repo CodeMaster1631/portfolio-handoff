@@ -1400,15 +1400,22 @@ h1, h2, h3, h4 { color: var(--ink); }
 }
 
 .work-toolbar { margin-top: clamp(20px, 2.6vw, 28px); }
-.work-search-row, .work-search, .work-view-switch { display: flex; align-items: center; gap: 8px; }
-.work-search { min-width: 0; flex: 1; gap: 12px; color: var(--muted); }
-.work-search svg { flex: none; }
+.work-search-row, .work-view-switch { display: flex; align-items: center; gap: 8px; }
+.work-search { position: relative; min-width: 0; flex: 1; color: var(--muted); }
+.work-search svg {
+  position: absolute;
+  inset-inline-start: 14px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
 
 .work-search input {
   width: 100%;
   min-width: 0;
   min-height: 48px;
   padding: 8px 14px;
+  padding-inline-start: 46px;
   border: 1px solid var(--border);
   border-radius: var(--button-radius);
   background: var(--background);
@@ -1470,15 +1477,18 @@ h1, h2, h3, h4 { color: var(--ink); }
 }
 
 .work-results-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.work-results-list { gap: 16px; }
-.work-results-list .project-card-copy { margin-top: 0; padding-block: 5px; }
-.work-results-list .project-card-link {
-  display: grid;
-  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
-  align-items: center;
-  gap: 20px;
-  padding: 12px;
-  border: 1px solid var(--border);
+
+@media (min-width: 768px) {
+  .work-results-list { gap: 16px; }
+  .work-results-list .project-card-copy { margin-top: 0; padding-block: 5px; }
+  .work-results-list .project-card-link {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 12px;
+    border: 1px solid var(--border);
+  }
 }
 
 .project-card-link { display: block; border-radius: var(--cover-radius); }
@@ -1875,11 +1885,9 @@ h1, h2, h3, h4 { color: var(--ink); }
   .page-intro { margin-top: 17px; }
   .work-heading h1 { margin-top: .06em; }
   .work-total { font-size: .75rem; }
-  .work-search { gap: 6px; }
-  .work-search input { padding-inline: 9px; font-size: .9375rem; }
+  .work-search input { font-size: .9375rem; }
+  .work-view-switch { display: none; }
   .work-results-grid { grid-template-columns: minmax(0, 1fr); }
-  .work-results-list .project-card-link { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .work-results-list .cover { aspect-ratio: 2 / 1; }
   .detail-heading h1 { margin-top: 14px; font-size: clamp(2.125rem, 6vw, 2.75rem); }
   .detail-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .detail-body--with-sidebar, .detail-related > ul { grid-template-columns: minmax(0, 1fr); }
