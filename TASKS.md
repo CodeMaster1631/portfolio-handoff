@@ -24,6 +24,7 @@
 - [x] Build the technical toolkit with keyboard-accessible skill tabs, certification cards, and a LeetCode highlight.
 - [x] Refine the Certifications subsection with a smaller heading and sample certificate previews, and add technology logos to the skill tabs.
 - [x] Redesign the homepage Work section with a right-aligned heading, a selected-project carousel, and illustrated placeholder covers.
+- [x] Redesign the Contact me section with topic choices, direct contact details, and a responsive form panel.
 - [ ] Add certificate images and credential URLs when available.
 - [ ] Add the résumé, profile links, and project screenshots when available.
 - [x] Set the Outlook recipient and Resend test sender in the ignored local environment.

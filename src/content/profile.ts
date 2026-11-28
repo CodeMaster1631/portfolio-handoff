@@ -8,6 +8,10 @@ export const profile = {
   },
   introduction: "Exploring the intersection of software, artificial intelligence and data.",
   bio: "I enjoy applying technology to real-world problems, creating new solutions and improving existing ones. I’m always learning.",
+  contact: {
+    email: "apurvabhavsar31@outlook.com",
+    location: "Ahmedabad, India",
+  },
   portrait: {
     src: "/me1.jpeg",
     alt: "Portrait of Apurva Bhavsar",

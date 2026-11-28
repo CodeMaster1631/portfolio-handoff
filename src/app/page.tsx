@@ -5,14 +5,13 @@ import { connection } from "next/server";
 import { Arrow } from "@/components/arrow";
 import { Button, ButtonLink } from "@/components/button";
 import { EducationMilestone } from "@/components/home-content";
-import { ContactForm } from "@/components/contact-form";
+import { ContactSection } from "@/components/contact-section";
 import { ProjectVideo } from "@/components/project-video";
 import { ProfileLinks } from "@/components/site-shell";
 import { TechnicalToolkit } from "@/components/technical-toolkit";
 import { SelectedWork } from "@/components/selected-work";
 import { education, profile } from "@/content/profile";
 import { projectPath, spotlight, spotlightTopics } from "@/content/projects";
-import { getContactConfig } from "@/lib/contact-delivery";
 import { getSiteUrl, getSpotlightVideo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -118,15 +117,7 @@ export default async function HomePage() {
 
       <SelectedWork />
 
-      <section className="home-section contact-grid" id="contact" aria-labelledby="contact-title">
-        <div>
-          <p className="eyebrow">Get in touch</p>
-          <h2 id="contact-title">Let’s build<br className="desktop-break" /> something together.</h2>
-          <p className="section-intro">Have an opportunity, an idea, or simply want to say hello?</p>
-          <div className="inline-links text-link"><ProfileLinks /></div>
-        </div>
-        <ContactForm enabled={getContactConfig() !== null} />
-      </section>
+      <ContactSection />
     </div>
   );
 }

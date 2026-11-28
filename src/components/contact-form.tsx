@@ -1,23 +1,25 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { Send } from "lucide-react";
 import { z } from "zod";
 import { sendContactMessage } from "@/app/contact-action";
 import { contactFields, contactLimits, contactSchema, type ContactResult } from "@/lib/contact-fields";
-import { Arrow } from "./arrow";
 import { Button } from "./button";
 
 const fields = [
-  { name: "name", label: "Your name", placeholder: "Your name", type: "text", autoComplete: "name" },
+  { name: "name", label: "Name", placeholder: "Your name", type: "text", autoComplete: "name" },
   { name: "email", label: "Email address", placeholder: "you@example.com", type: "email", autoComplete: "email" },
-  { name: "subject", label: "Subject", placeholder: "What’s on your mind?", type: "text", autoComplete: "off" },
-  { name: "message", label: "Message", placeholder: "Tell me a little about your idea…" },
+  { name: "message", label: "Message", placeholder: "Tell me what’s on your mind…" },
 ] as const;
+
+const contactTopics = ["Job opportunity", "Collaboration", "Project enquiry", "Just saying hi"] as const;
 
 export function ContactForm({ enabled }: { enabled: boolean }) {
   const [result, setResult] = useState<ContactResult>({ status: "idle" });
   const [sending, setSending] = useState(false);
   const previousSubmission = useRef<{ payload: string; id: string } | null>(null);
+  const topicError = result.status === "error" ? result.errors?.subject?.[0] : undefined;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -30,10 +32,8 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
     if (!input.success) {
       const errors = z.flattenError(input.error).fieldErrors;
       setResult({ status: "error", message: "Check the highlighted fields.", errors });
-      const firstInvalidField = fields.find(({ name }) => errors[name]);
-      if (firstInvalidField) {
-        form.querySelector<HTMLElement>(`#contact-${firstInvalidField.name}`)?.focus();
-      }
+      const firstInvalidField = errors.subject ? "subject" : fields.find(({ name }) => errors[name])?.name;
+      if (firstInvalidField) form.querySelector<HTMLElement>(`[name="${firstInvalidField}"]`)?.focus();
       return;
     }
 
@@ -62,9 +62,21 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
 
   return (
     <form className="contact-form" method="post" onSubmit={submit} noValidate aria-busy={sending}>
-      {!enabled && <p className="form-notice" id="contact-unavailable">The contact form is currently unavailable.</p>}
       <fieldset disabled={!enabled || sending} aria-describedby={enabled ? undefined : "contact-unavailable"}>
         <legend className="sr-only">Send a message</legend>
+        <fieldset className="contact-topics" aria-describedby={topicError ? "contact-topic-error" : undefined}>
+          <legend>What brings you here?</legend>
+          <div className="contact-topic-options">
+            {contactTopics.map((topic, index) => (
+              <label className="contact-topic" key={topic}>
+                <input className="sr-only" type="radio" name="subject" value={topic}
+                  defaultChecked={index === 0} required />
+                <span className="badge">{topic}</span>
+              </label>
+            ))}
+          </div>
+          {topicError && <p className="field-error" id="contact-topic-error">{topicError}</p>}
+        </fieldset>
         {fields.map((field) => {
           const id = `contact-${field.name}`;
           const error = result.status === "error" ? result.errors?.[field.name]?.[0] : undefined;
@@ -93,8 +105,9 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
           <label htmlFor="contact-website">Leave this field blank</label>
           <input id="contact-website" name="website" autoComplete="off" />
         </div>
-        <Button type="submit">{sending ? "Sending…" : "Send message"}<Arrow /></Button>
+        <Button type="submit">{sending ? "Sending…" : "Send message"}<Send size={16} aria-hidden="true" /></Button>
       </fieldset>
+      {!enabled && <p className="form-notice" id="contact-unavailable">The contact form is currently unavailable. Please reach me by email.</p>}
       {result.status === "error" && <p role="alert" className="field-error">{result.message}</p>}
       <p role="status" className="form-response">{result.status === "sent" ? result.message : ""}</p>
     </form>
