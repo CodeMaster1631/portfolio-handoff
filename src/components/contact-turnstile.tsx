@@ -13,7 +13,7 @@ type TurnstileOptions = {
   action: string;
   appearance: "interaction-only";
   theme: "light";
-  size: "compact";
+  size: "normal" | "compact";
   "response-field": false;
   "refresh-expired": "auto";
   "refresh-timeout": "auto";
@@ -97,7 +97,7 @@ export function ContactTurnstile({ siteKey, onStatus }: {
         action: contactTurnstileAction,
         appearance: "interaction-only",
         theme: "light",
-        size: "compact",
+        size: container.clientWidth >= 300 ? "normal" : "compact",
         "response-field": false,
         "refresh-expired": "auto",
         "refresh-timeout": "auto",
@@ -120,5 +120,5 @@ export function ContactTurnstile({ siteKey, onStatus }: {
     };
   }, [siteKey, onStatus]);
 
-  return <div ref={containerRef} />;
+  return <div ref={containerRef} className="min-w-0" />;
 }
