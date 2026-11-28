@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { CoverIllustration, Project } from "@/content/projects";
 
 export function ProjectArt({ kind }: { kind: CoverIllustration }) {
@@ -54,7 +55,19 @@ export function ProjectArt({ kind }: { kind: CoverIllustration }) {
   );
 }
 
-export function ProjectCover({ project, index }: { project: Project; index?: number }) {
+type ProjectCoverProps = {
+  project: Project;
+  index?: number;
+  placeholder?: ReactNode;
+  sizes?: string;
+};
+
+export function ProjectCover({
+  project,
+  index,
+  placeholder,
+  sizes = "(max-width: 639px) 90vw, (max-width: 899px) 45vw, 380px",
+}: ProjectCoverProps) {
   return (
     <div className={`cover ${project.cover ? "" : "illustrated-cover"}`}>
       {project.cover ? (
@@ -62,11 +75,11 @@ export function ProjectCover({ project, index }: { project: Project; index?: num
           src={project.cover.src}
           alt={project.cover.alt}
           fill
-          sizes="(max-width: 639px) 90vw, (max-width: 899px) 45vw, 380px"
+          sizes={sizes}
         />
       ) : (
         <>
-          <ProjectArt kind={project.illustration} />
+          {placeholder ?? <ProjectArt kind={project.illustration} />}
           {index !== undefined && (
             <div className="mobile-cover-title" aria-hidden="true">
               <p className="eyebrow">Project / {String(index + 1).padStart(2, "0")}</p>

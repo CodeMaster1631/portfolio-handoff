@@ -1,3 +1,5 @@
+import { BookOpen, Music, PenLine, Plane } from "lucide-react";
+
 export const profile = {
   name: "Apurva Bhavsar",
   hero: {
@@ -6,9 +8,17 @@ export const profile = {
   },
   introduction: "Exploring the intersection of software, artificial intelligence and data.",
   bio: "I enjoy applying technology to real-world problems, creating new solutions and improving existing ones. I’m always learning.",
-  portrait: null as { src: string; alt: string } | null,
+  portrait: {
+    src: "/me1.jpeg",
+    alt: "Portrait of Apurva Bhavsar",
+  },
   resume: null as string | null,
-  hobbies: [] as readonly string[],
+  hobbies: [
+    { label: "Music", icon: Music },
+    { label: "Reading", icon: BookOpen },
+    { label: "Writing", icon: PenLine },
+    { label: "Travelling", icon: Plane },
+  ],
   links: [
     { label: "GitHub", href: null },
     { label: "LinkedIn", href: null },
@@ -16,39 +26,47 @@ export const profile = {
   ] as readonly { label: string; href: string | null }[],
 };
 
-export const education = [
+export type EducationEntry = {
+  years: string;
+  school: string;
+  stage: string;
+  description: string;
+  results: readonly string[];
+  image: { src: string; alt: string };
+};
+
+export const education: readonly EducationEntry[] = [
   {
     years: "2008 – 2018",
     school: "Adani Vidya Mandir",
-    program: "Schooling",
-    result: "Class X 9.8 CGPA · Class XII 77.8%",
+    stage: "School",
+    description: "My first steps into the world of learning.",
+    results: ["Class X · 9.8 CGPA", "Class XII · 77.8%"],
+    image: {
+      src: "/school.jpeg",
+      alt: "Adani Vidya Mandir’s brick school building with colorful panels behind a lawn",
+    },
   },
   {
     years: "2018 – 2022",
     school: "Vishwakarma Government Engineering College",
-    program: "BE Power Electronics",
-    result: "CGPA 7.77 / 10",
+    stage: "Undergraduate",
+    description: "BE in Power Electronics.",
+    results: ["7.77 / 10 CGPA"],
+    image: {
+      src: "/vgec.webp",
+      alt: "Vishwakarma Government Engineering College’s concrete entrance and landscaped courtyard",
+    },
   },
   {
     years: "2024 – 2026",
     school: "Nirma University",
-    program: "ME Computer Science Engineering",
-    result: "CGPA 8.46 / 10",
+    stage: "Postgraduate",
+    description: "ME in Computer Science Engineering.",
+    results: ["8.46 / 10 CGPA"],
+    image: {
+      src: "/nirma.jpg",
+      alt: "Nirma University’s main gate and tree-lined approach",
+    },
   },
-];
-
-export const skillGroups = [
-  { title: "Programming", tools: ["Python", "Java", "JavaScript", "SQL", "C/C++"] },
-  { title: "Full-stack development", tools: ["React", "Next.js", "Spring Boot", "Node.js", "REST APIs"] },
-  { title: "AI & machine learning", tools: ["PyTorch", "Scikit-learn", "Deep learning", "NLP"] },
-  { title: "Data engineering", tools: ["Spark", "Hadoop", "ETL", "Pandas", "PostgreSQL"] },
-  { title: "Generative AI", tools: ["LLMs", "RAG", "Embeddings", "FAISS"] },
-  { title: "Tools & infrastructure", tools: ["Git", "Docker", "Linux", "Jenkins", "Terraform"] },
-];
-
-export const certifications = [
-  "Oracle Cloud AI Foundations",
-  "Meta Front-End Developer",
-  "Cisco Python Essentials",
-  "AWS Cloud Practitioner Essentials",
 ];

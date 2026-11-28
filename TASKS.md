@@ -17,6 +17,14 @@
 - [x] Reduce the hero text with one scale setting and use DM Sans for secondary text.
 - [x] Add the Featured project badge and Spotlight heading, and verify the visible controls below the video.
 - [x] Style the Spotlight summary with topic badges and verify the project and YouTube links.
-- [ ] Add the portrait, résumé, hobbies, links, and project screenshots when available.
+- [x] Redesign the Journey timeline using the supplied campus photos and responsive education cards.
+- [x] Wire the supplied portrait into the Profile section.
+- [x] Alternate the Profile heading and portrait to the right, with a stacked mobile layout.
+- [x] Add the supplied hobbies and their icons to the Profile badges.
+- [x] Build the technical toolkit with keyboard-accessible skill tabs, certification cards, and a LeetCode highlight.
+- [x] Refine the Certifications subsection with a smaller heading and sample certificate previews, and add technology logos to the skill tabs.
+- [x] Redesign the homepage Work section with a right-aligned heading, a selected-project carousel, and illustrated placeholder covers.
+- [ ] Add certificate images and credential URLs when available.
+- [ ] Add the résumé, profile links, and project screenshots when available.
 - [x] Set the Outlook recipient and Resend test sender in the ignored local environment.
 - [ ] Add the Resend key and test Outlook inbox delivery.

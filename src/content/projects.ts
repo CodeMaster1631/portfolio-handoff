@@ -16,6 +16,12 @@ export type Project = {
   tools?: readonly string[];
   illustration: CoverIllustration;
   cover?: { src: string; alt: string };
+  selectedWork?: {
+    order: number;
+    badge: string;
+    title?: string;
+    tools?: readonly string[];
+  };
   screenshots?: readonly { src: string; alt: string }[];
   summary: string;
   dates?: string;
@@ -50,6 +56,12 @@ export const projects: readonly Project[] = [
     tags: ["Generative AI", "Browser extension"],
     tools: ["LLaVA:7B", "Python", "Flask", "Ollama", "Tailwind CSS"],
     illustration: "network",
+    selectedWork: {
+      order: 2,
+      badge: "AI & ML",
+      title: "Visual Question Answering",
+      tools: ["LLaVA", "Flask", "Ollama"],
+    },
     dates: "Apr 2025",
     summary: "A browser extension for asking questions about images with LLaVA:7B. It uses a Flask backend with Ollama and includes speech recognition and chat history.",
   },
@@ -60,6 +72,7 @@ export const projects: readonly Project[] = [
     tags: ["Full-stack", "Next.js", "MongoDB"],
     tools: ["Next.js", "MongoDB", "OAuth"],
     illustration: "window",
+    selectedWork: { order: 1, badge: "Full-stack", tools: ["Next.js", "MongoDB"] },
     dates: "Jun 2023",
     summary: "A post dashboard built with Next.js and MongoDB. It supports OAuth and credential login and uses both server and client rendering.",
   },
@@ -70,6 +83,7 @@ export const projects: readonly Project[] = [
     tags: ["Data engineering", "Python", "PostgreSQL"],
     tools: ["Python", "Pandas", "PostgreSQL"],
     illustration: "bars",
+    selectedWork: { order: 3, badge: "Data engineering", title: "Retail Sales ETL" },
     summary: "An ETL pipeline that cleans and validates retail CSV files, loads staging and analytics tables, generates SQL summaries, and logs each run.",
   },
   {
@@ -135,6 +149,10 @@ export const projects: readonly Project[] = [
     summary: "A GNS3 networking project exploring interoperability between EIGRP, RIP, OSPF, and BGP.",
   },
 ];
+
+export const selectedProjects = projects
+  .flatMap((project) => project.selectedWork ? [{ project, ...project.selectedWork }] : [])
+  .sort((first, second) => first.order - second.order);
 
 export function projectPath(project: Project) {
   return `/work/${project.slug}`;

@@ -4,11 +4,13 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Arrow } from "@/components/arrow";
 import { Button, ButtonLink } from "@/components/button";
-import { EducationMilestone, SkillGroup } from "@/components/home-content";
+import { EducationMilestone } from "@/components/home-content";
 import { ContactForm } from "@/components/contact-form";
 import { ProjectVideo } from "@/components/project-video";
 import { ProfileLinks } from "@/components/site-shell";
-import { certifications, education, profile, skillGroups } from "@/content/profile";
+import { TechnicalToolkit } from "@/components/technical-toolkit";
+import { SelectedWork } from "@/components/selected-work";
+import { education, profile } from "@/content/profile";
 import { projectPath, spotlight, spotlightTopics } from "@/content/projects";
 import { getContactConfig } from "@/lib/contact-delivery";
 import { getSiteUrl, getSpotlightVideo } from "@/lib/site-config";
@@ -16,12 +18,6 @@ import { getSiteUrl, getSpotlightVideo } from "@/lib/site-config";
 export const metadata: Metadata = {
   alternates: getSiteUrl() ? { canonical: "/" } : undefined,
 };
-
-const workTeasers = [
-  { category: "software", title: "Software", description: "Full-stack applications" },
-  { category: "ai-ml", title: "AI / ML", description: "Models and intelligent systems" },
-  { category: "data", title: "Data engineering", description: "Pipelines and analytics" },
-];
 
 export default async function HomePage() {
   await connection();
@@ -50,7 +46,7 @@ export default async function HomePage() {
           <div className="inline-links"><ProfileLinks /></div>
         </div>
         <div className="hero-spotlight">
-          <p className="spotlight-badge">Featured project</p>
+          <p className="section-badge">Featured project</p>
           <h2 className="spotlight-title">Spotlight<span>.</span></h2>
           <ProjectVideo {...spotlightVideo} showYouTubeFallback={false} />
           <h3 className="spotlight-project-title">{spotlight.title}</h3>
@@ -72,74 +68,59 @@ export default async function HomePage() {
       </section>
 
       <section className="home-section" id="journey" aria-labelledby="journey-title">
-        <p className="eyebrow">01 / My journey</p>
-        <h2 id="journey-title">From curiosity to creation.</h2>
-        <p className="section-intro">An academic path from power electronics to computer science.</p>
+        <p className="section-badge">My journey</p>
+        <h2 className="section-title" id="journey-title">Journey<span>.</span></h2>
+        <p className="section-intro">Different places, different chapters. Always learning.</p>
         <ol className="education-list">
           {education.map((milestone) => <EducationMilestone key={milestone.school} {...milestone} />)}
         </ol>
       </section>
 
       <section className="home-section" id="profile" aria-labelledby="profile-title">
-        <p className="eyebrow">02 / Behind the code</p>
-        <h2 id="profile-title">A little more about me.</h2>
+        <header className="profile-heading">
+          <p className="section-badge">Beyond the code</p>
+          <h2 className="section-title" id="profile-title">My profile<span>.</span></h2>
+        </header>
         <div className="profile-grid">
+          <div className="profile-copy">
+            <h3>The person behind the screen.</h3>
+            <p>{profile.bio}</p>
+            {profile.hobbies.length > 0 && (
+              <div className="profile-interests">
+                <h4>Outside technology</h4>
+                <ul className="profile-hobbies">
+                  {profile.hobbies.map(({ label, icon: Icon }) => (
+                    <li className="badge" key={label}>
+                      <Icon size={14} aria-hidden="true" />
+                      {label}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
           <div className="portrait">
             {profile.portrait ? (
-              <Image src={profile.portrait.src} alt={profile.portrait.alt} fill sizes="(max-width: 767px) 90vw, 420px" />
+              <Image
+                src={profile.portrait.src}
+                alt={profile.portrait.alt}
+                fill
+                sizes="(max-width: 508px) calc(100vw - 48px), (max-width: 767px) 460px, (max-width: 1248px) 40vw, 475px"
+              />
             ) : (
               <span className="eyebrow">Portrait coming soon</span>
             )}
           </div>
-          <div>
-            <h3>The person behind the screen.</h3>
-            <p>{profile.bio}</p>
-            {profile.hobbies.length > 0 && (
-              <>
-                <h4>Outside technology</h4>
-                <ul className="tag-list">
-                  {profile.hobbies.map((hobby) => <li key={hobby}>{hobby}</li>)}
-                </ul>
-              </>
-            )}
-          </div>
         </div>
       </section>
 
-      <section className="home-section" id="technical-skills" aria-labelledby="skills-title">
-        <p className="eyebrow">03 / My toolkit</p>
-        <h2 id="skills-title">What I work with.</h2>
-        <p className="section-intro">A practical toolkit spanning software, machine learning and data.</p>
-        <ul className="skills-grid">
-          {skillGroups.map((group, index) => <SkillGroup key={group.title} number={index + 1} {...group} />)}
-        </ul>
-        <div className="achievements">
-          <div><strong>500+</strong><p>Problems solved on LeetCode</p></div>
-          <div><h3>Continuous learning</h3><p>{certifications.join(" · ")}</p></div>
-        </div>
-      </section>
+      <TechnicalToolkit leetCodeUrl={profile.links.find(({ label }) => label === "LeetCode")?.href} />
 
-      <section className="home-section" id="my-work" aria-labelledby="work-title">
-        <p className="eyebrow">04 / Projects</p>
-        <h2 id="work-title">Ideas turned into reality.</h2>
-        <p className="section-intro">Applications, experiments and solutions across software, AI and data.</p>
-        <ul className="work-teasers">
-          {workTeasers.map(({ category, title, description }, index) => (
-            <li key={category}>
-              <Link href={{ pathname: "/work", query: { category } }}>
-                <p className="eyebrow" aria-hidden="true">{String(index + 1).padStart(2, "0")}</p>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <ButtonLink href="/work">Explore all projects<Arrow /></ButtonLink>
-      </section>
+      <SelectedWork />
 
       <section className="home-section contact-grid" id="contact" aria-labelledby="contact-title">
         <div>
-          <p className="eyebrow">05 / Get in touch</p>
+          <p className="eyebrow">Get in touch</p>
           <h2 id="contact-title">Let’s build<br className="desktop-break" /> something together.</h2>
           <p className="section-intro">Have an opportunity, an idea, or simply want to say hello?</p>
           <div className="inline-links text-link"><ProfileLinks /></div>
