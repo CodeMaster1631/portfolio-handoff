@@ -80,29 +80,31 @@ body:has([data-route-loader]) > :is(.site-header-shell, .site-footer, .skip-link
   position: absolute;
   top: 0;
   width: 1px;
-  height: var(--sticky-header-travel, 1px);
+  height: var(--desktop-header-height, 1px);
   pointer-events: none;
 }
 
 @media (min-width: 768px) {
   html {
-    --sticky-header-travel: 12px;
     --desktop-header-height: 100px;
-    --sticky-header-height: calc(var(--desktop-header-height) - var(--sticky-header-travel));
-    scroll-padding-top: var(--sticky-header-height);
+    scroll-padding-top: var(--desktop-header-height);
   }
 
   .site-header-shell {
     position: sticky;
     z-index: 9;
-    top: calc(-1 * var(--sticky-header-travel));
-    background: var(--background);
-    transition: box-shadow 240ms ease-out;
+    top: calc(-1 * var(--desktop-header-height));
   }
 
-  .site-header { transition: padding-top 240ms ease-out; }
-  .site-header-shell[data-stuck="true"] { box-shadow: 0 4px 16px rgb(24 24 24 / .08); }
-  .site-header-shell[data-stuck="true"] .site-header { padding-top: var(--sticky-header-travel); }
+  .site-header-bar {
+    background: var(--background);
+    transition: transform 240ms ease-out, box-shadow 240ms ease-out;
+  }
+
+  .site-header-shell[data-stuck="true"] .site-header-bar {
+    transform: translateY(var(--desktop-header-height));
+    box-shadow: 0 4px 16px rgb(24 24 24 / .08);
+  }
 }
 
 @media (min-width: 768px) and (max-width: 899px) {
@@ -1843,7 +1845,7 @@ h1, h2, h3, h4 { color: var(--ink); }
 }
 
 .detail-body--with-sidebar { grid-template-columns: minmax(150px, 21%) minmax(0, 1fr); }
-.detail-sidebar { position: sticky; top: calc(var(--sticky-header-height, 0px) + 24px); align-self: start; }
+.detail-sidebar { position: sticky; top: calc(var(--desktop-header-height, 0px) + 24px); align-self: start; }
 .detail-sidebar .eyebrow { font-weight: 700; }
 .detail-sidebar ul { display: grid; gap: 3px; margin-top: 8px; }
 .detail-sidebar nav a { display: inline-flex; align-items: center; min-height: 36px; color: var(--muted); }

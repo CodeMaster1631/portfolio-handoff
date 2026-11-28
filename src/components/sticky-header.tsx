@@ -53,7 +53,9 @@ export function StickyHeader({ children }: { children: ReactNode }) {
   return (
     <>
       <span className="site-top" id="top" ref={marker} aria-hidden="true" />
-      <div className="site-header-shell" data-stuck={stuck} onClickCapture={rememberSection}>{children}</div>
+      <div className="site-header-shell" data-stuck={stuck} onClickCapture={rememberSection}>
+        <div className="site-header-bar">{children}</div>
+      </div>
     </>
   );
 }
