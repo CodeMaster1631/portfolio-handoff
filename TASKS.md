@@ -27,6 +27,7 @@
 - [x] Rebuild the all-work catalog with live search, category counts, grid and list views, and a one-column mobile layout.
 - [x] Keep alternating homepage headings on widescreen and align them left on narrower screens.
 - [x] Redesign project detail pages with project facts, media, section navigation, technology cards, and related work.
+- [x] Add the six randomized Computer Science Series loading screens from FigCraft.
 - [x] Redesign the Contact me section with topic choices, direct contact details, and a responsive form panel.
 - [x] Add sending, success, and retry states to the contact form.
 - [x] Integrate Turnstile verification and a persistent Redis contact rate limit.
