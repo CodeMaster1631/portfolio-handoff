@@ -16,7 +16,7 @@ export const profile = {
     src: "/me1.jpeg",
     alt: "Portrait of Apurva Bhavsar",
   },
-  resume: null as string | null,
+  resume: "/Apurva_Bhavsar_Resume_2026.pdf",
   hobbies: [
     { label: "Music", icon: Music },
     { label: "Reading", icon: BookOpen },
@@ -24,9 +24,9 @@ export const profile = {
     { label: "Travelling", icon: Plane },
   ],
   links: [
-    { label: "GitHub", href: null },
-    { label: "LinkedIn", href: null },
-    { label: "LeetCode", href: null },
+    { label: "GitHub", href: "https://github.com/CodeMaster1631" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/apurvabhavsar31" },
+    { label: "LeetCode", href: "https://leetcode.com/u/Polymer1015/" },
   ] as readonly { label: string; href: string | null }[],
 };
 

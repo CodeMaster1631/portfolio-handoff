@@ -3,9 +3,11 @@ import { ContactForm } from "@/components/contact-form";
 import { ProfileLinks } from "@/components/site-shell";
 import { profile } from "@/content/profile";
 import { getContactConfig } from "@/lib/contact-delivery";
+import { getContactProtectionConfig } from "@/lib/contact-protection";
 
 export function ContactSection() {
   const { email, location } = profile.contact;
+  const turnstileSiteKey = getContactConfig() ? getContactProtectionConfig()?.siteKey : undefined;
 
   return (
     <section className="home-section" id="contact" aria-labelledby="contact-title">
@@ -28,7 +30,7 @@ export function ContactSection() {
             <div className="inline-links"><ProfileLinks /></div>
           </div>
         </div>
-        <ContactForm enabled={getContactConfig() !== null} />
+        <ContactForm turnstileSiteKey={turnstileSiteKey} email={email} />
       </div>
     </section>
   );

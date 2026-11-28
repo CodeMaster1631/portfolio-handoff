@@ -25,7 +25,12 @@
 - [x] Refine the Certifications subsection with a smaller heading and sample certificate previews, and add technology logos to the skill tabs.
 - [x] Redesign the homepage Work section with a right-aligned heading, a selected-project carousel, and illustrated placeholder covers.
 - [x] Redesign the Contact me section with topic choices, direct contact details, and a responsive form panel.
+- [x] Add sending, success, and retry states to the contact form.
+- [x] Integrate Turnstile verification and a persistent Redis contact rate limit.
+- [ ] Configure production Turnstile and Upstash credentials and test a Vercel preview.
+- [x] Redesign the shared footer with section navigation, external links, and a heart credit.
 - [ ] Add certificate images and credential URLs when available.
-- [ ] Add the résumé, profile links, and project screenshots when available.
+- [x] Add the general résumé and GitHub, LinkedIn, and LeetCode profile links.
+- [ ] Add project screenshots when available.
 - [x] Set the Outlook recipient and Resend test sender in the ignored local environment.
 - [ ] Add the Resend key and test Outlook inbox delivery.

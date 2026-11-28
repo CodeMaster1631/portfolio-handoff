@@ -1,12 +1,14 @@
+import { ArrowDown, ArrowUp, Heart, Mail } from "lucide-react";
 import Link from "next/link";
 import { profile } from "@/content/profile";
+import { Arrow } from "./arrow";
 import { MobileNavigation } from "./mobile-navigation";
 
 const navigation = [
   { label: "Journey", href: "/#journey" },
-  { label: "Profile", href: "/#profile" },
-  { label: "Technical Skills", href: "/#technical-skills" },
-  { label: "My Work", href: "/work" },
+  { label: "Profile", href: "/#profile", footerLabel: "My profile" },
+  { label: "Technical Skills", href: "/#technical-skills", footerLabel: "Technical skills" },
+  { label: "My Work", href: "/work", footerLabel: "My work", footerHref: "/#my-work" },
   { label: "Contact me", href: "/#contact" },
 ];
 
@@ -43,12 +45,50 @@ export function ProfileLinks() {
 }
 
 export function SiteFooter() {
+  const emailLink = `mailto:${profile.contact.email}`;
+
   return (
     <footer className="frame site-footer">
-      <span>© {new Date().getFullYear()} {profile.name}</span>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <ProfileLinks />
-        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <div className="footer-main">
+        <div className="footer-brand">
+          <Link className="wordmark footer-wordmark" href="/" aria-label="Apurva Bhavsar home">
+            ab<span>.</span>
+          </Link>
+          <p className="footer-tagline">Stay curious. Keep building.</p>
+          <p className="footer-description">A little corner of the internet, built with purpose.</p>
+          <a className="footer-email-icon" href={emailLink} aria-label="Email Apurva Bhavsar">
+            <Mail size={20} aria-hidden="true" />
+          </a>
+        </div>
+        <nav className="footer-links" aria-labelledby="footer-navigation">
+          <h2 className="eyebrow" id="footer-navigation">Navigation</h2>
+          <ul>
+            {navigation.map(({ label, href, footerLabel, footerHref }) => (
+              <li key={href}><Link href={footerHref ?? href}>{footerLabel ?? label}</Link></li>
+            ))}
+          </ul>
+        </nav>
+        <nav className="footer-links" aria-labelledby="footer-elsewhere">
+          <h2 className="eyebrow" id="footer-elsewhere">Elsewhere</h2>
+          <ul>
+            {profile.links.map(({ label, href }) => href && (
+              <li key={label}><a href={href}>{label}<Arrow /></a></li>
+            ))}
+            {profile.resume && (
+              <li><a href={profile.resume}>Résumé <ArrowDown size={16} aria-hidden="true" /></a></li>
+            )}
+            <li><a href={emailLink}>Email</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div className="footer-bottom">
+        <div className="footer-credit">
+          <p>© {new Date().getFullYear()} {profile.name}</p>
+          <p className="footer-made-with">Made with <Heart size={14} aria-hidden="true" /><span className="sr-only">love</span></p>
+        </div>
+        <a className="footer-back-to-top" href="#top">
+          Back to top <span><ArrowUp size={16} aria-hidden="true" /></span>
+        </a>
       </div>
     </footer>
   );

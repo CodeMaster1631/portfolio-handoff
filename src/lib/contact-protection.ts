@@ -1,0 +1,110 @@
+import { createHash, randomUUID } from "node:crypto";
+import { isIP } from "node:net";
+import { z } from "zod";
+import { contactTurnstileAction } from "./contact-fields";
+
+const windowMs = 10 * 60 * 1000;
+const maxSubmissions = 3;
+
+// Use Redis time and update the window atomically across server instances.
+const recordSubmission = `
+  local clock = redis.call("TIME")
+  local now = clock[1] * 1000 + math.floor(clock[2] / 1000)
+  local window = tonumber(ARGV[1])
+  redis.call("ZREMRANGEBYSCORE", KEYS[1], "-inf", now - window)
+  if redis.call("ZCARD", KEYS[1]) >= tonumber(ARGV[2]) then return 0 end
+  redis.call("ZADD", KEYS[1], now, ARGV[3])
+  redis.call("PEXPIRE", KEYS[1], window)
+  return 1
+`;
+
+const testSecrets = new Set([
+  "1x0000000000000000000000000000000AA",
+  "2x0000000000000000000000000000000AA",
+  "3x0000000000000000000000000000000AA",
+]);
+const testSiteKeys = new Set([
+  "1x00000000000000000000AA",
+  "2x00000000000000000000AB",
+  "3x00000000000000000000FF",
+  "1x00000000000000000000BB",
+  "2x00000000000000000000BB",
+]);
+
+export function getContactProtectionConfig() {
+  const siteKey = process.env.TURNSTILE_SITE_KEY?.trim();
+  const secretKey = process.env.TURNSTILE_SECRET_KEY?.trim();
+  const hostnames = (process.env.TURNSTILE_HOSTNAMES ?? "").split(",")
+    .map((hostname) => hostname.trim().toLowerCase()).filter(Boolean);
+  const redisUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+
+  if (!siteKey || !secretKey || !redisUrl || !redisToken || !z.url({ protocol: /^https$/ }).safeParse(redisUrl).success) {
+    return null;
+  }
+
+  const testSecret = testSecrets.has(secretKey);
+  const localTest = process.env.NODE_ENV === "development" && !process.env.VERCEL && testSecret;
+  if (!localTest && (testSecret || testSiteKeys.has(siteKey) || !hostnames.length)) return null;
+
+  return { siteKey, secretKey, hostnames, redisUrl, redisToken, localTest };
+}
+
+type ContactProtectionConfig = NonNullable<ReturnType<typeof getContactProtectionConfig>>;
+
+export function contactClientIp(requestHeaders: Headers) {
+  const header = process.env.VERCEL === "1"
+    ? "x-vercel-forwarded-for"
+    : process.env.CONTACT_CLIENT_IP_HEADER?.trim();
+  const address = header ? requestHeaders.get(header)?.trim() : undefined;
+  if (address && isIP(address) === 4) return address;
+  if (address && isIP(address) === 6 && !address.includes("%")) {
+    return new URL(`http://[${address}]`).hostname.slice(1, -1);
+  }
+  return !header && process.env.NODE_ENV === "development" ? "127.0.0.1" : null;
+}
+
+const siteverifyResponse = z.object({
+  success: z.boolean(),
+  hostname: z.string().optional(),
+  action: z.string().optional(),
+  "error-codes": z.array(z.string()).optional(),
+});
+
+export async function verifyContactToken(config: ContactProtectionConfig, token: string, address: string) {
+  const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST",
+    body: new URLSearchParams({ secret: config.secretKey, response: token, remoteip: address }),
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!response.ok) throw new Error("Contact verification unavailable");
+
+  const verification = siteverifyResponse.parse(await response.json());
+  if (!verification.success) {
+    return verification["error-codes"]?.includes("timeout-or-duplicate") ? "expired" : "invalid";
+  }
+  if (config.localTest && verification.hostname === "example.com") return "verified";
+  if (verification.action !== contactTurnstileAction ||
+    !config.hostnames.includes(verification.hostname?.toLowerCase() ?? "")) return "invalid";
+
+  return "verified";
+}
+
+export async function allowContactSubmission(config: ContactProtectionConfig, address: string) {
+  const ipHash = createHash("sha256").update(address).digest("hex");
+  const response = await fetch(config.redisUrl, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${config.redisToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify([
+      "EVAL", recordSubmission, 1, `portfolio:contact:${ipHash}`, windowMs, maxSubmissions, randomUUID(),
+    ]),
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!response.ok) throw new Error("Contact rate limiter unavailable");
+
+  const data = z.object({ result: z.union([z.literal(0), z.literal(1)]) }).parse(await response.json());
+  return data.result === 1;
+}

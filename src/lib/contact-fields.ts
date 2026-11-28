@@ -1,12 +1,15 @@
 import { z } from "zod";
 
-export const contactLimits = { name: 100, email: 254, subject: 150, message: 4000 };
+export const contactLimits = { name: 100, email: 254, message: 4000 };
+export const contactDeliveryError = "Your message is still here. Please try again.";
+export const contactTurnstileAction = "contact";
+export const contactTopics = ["Job opportunity", "Collaboration", "Project enquiry", "Just saying hi"] as const;
 
 export const contactSchema = z.object({
   name: z.string().trim().min(1, "Enter your name.").max(contactLimits.name, "Enter a shorter name."),
-  email: z.email("Enter a valid email address.").max(contactLimits.email, "Enter a shorter email address."),
-  subject: z.string().trim().min(1, "Enter a subject.").max(contactLimits.subject, "Enter a shorter subject.")
-    .regex(/^[^\r\n]+$/, "Use a single line for the subject."),
+  email: z.string().trim().max(contactLimits.email, "Enter a shorter email address.")
+    .pipe(z.email("Enter a valid email address.")),
+  subject: z.enum(contactTopics, "Choose a topic."),
   message: z.string().trim().min(1, "Enter a message.").max(contactLimits.message, "Enter a message under 4,000 characters."),
 });
 
@@ -20,7 +23,7 @@ export type ContactResult =
 export function contactFields(data: FormData) {
   return {
     name: data.get("name") ?? "",
-    email: String(data.get("email") ?? "").trim(),
+    email: data.get("email") ?? "",
     subject: data.get("subject") ?? "",
     message: data.get("message") ?? "",
   };
