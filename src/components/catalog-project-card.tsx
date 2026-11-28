@@ -36,17 +36,29 @@ function CatalogPreview({ kind, title }: { kind: CatalogIllustration; title: str
   );
 }
 
-export function CatalogProjectCard({ project, title, highlights }: {
+export function CatalogProjectCover({ project, title, sizes }: {
+  project: Project;
+  title: string;
+  sizes: string;
+}) {
+  return (
+    <ProjectCover project={project} sizes={sizes}
+      placeholder={<CatalogPreview kind={project.catalog?.illustration ?? project.illustration} title={title} />} />
+  );
+}
+
+export function CatalogProjectCard({ project, title, highlights, headingLevel = 2 }: {
   project: Project;
   title: string;
   highlights: readonly string[];
+  headingLevel?: 2 | 3;
 }) {
-  const preview = <CatalogPreview kind={project.catalog?.illustration ?? project.illustration} title={title} />;
+  const Heading = headingLevel === 3 ? "h3" : "h2";
 
   return (
     <article className="project-card">
       <Link className="project-card-link" href={projectPath(project)}>
-        <ProjectCover project={project} placeholder={preview}
+        <CatalogProjectCover project={project} title={title}
           sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 899px) 45vw, 385px" />
         <div className="project-card-copy">
           <div className="project-card-badges">
@@ -54,7 +66,7 @@ export function CatalogProjectCard({ project, title, highlights }: {
               <span className="badge" key={category}>{projectCategories[category]}</span>
             ))}
           </div>
-          <h2>{title}</h2>
+          <Heading>{title}</Heading>
           <p>{highlights.join(" · ")}</p>
           <span className="project-card-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span>
         </div>

@@ -29,6 +29,7 @@ export type Project = {
   summary: string;
   dates?: string;
   details?: readonly { label: string; title: string; text: string }[];
+  features?: readonly string[];
   links?: readonly { label: string; href: string }[];
 };
 
@@ -48,6 +49,12 @@ export const spotlight: Project = {
     { label: "Overview", title: "Putting patients in control.", text: "The system was designed to let patients store data and control who can access it." },
     { label: "Implementation", title: "Blockchain meets deep learning.", text: "Hyperledger Fabric supports data access. A convolutional neural network detects abnormal heart rhythms, and an autoencoder preprocesses the signal to remove noise." },
     { label: "Interface", title: "Designed around user roles.", text: "Role-specific interfaces support the patient-centred workflow." },
+  ],
+  features: [
+    "Patient-controlled access to records",
+    "Abnormal heart rhythm detection",
+    "ECG signal denoising",
+    "Role-specific interfaces",
   ],
 };
 
@@ -168,4 +175,12 @@ export const selectedProjects = projects
 
 export function projectPath(project: Project) {
   return `/work/${project.slug}`;
+}
+
+export function getCatalogProjectTitle(project: Project) {
+  return project.catalog?.title ?? project.selectedWork?.title ?? project.title;
+}
+
+export function getCatalogProjectHighlights(project: Project) {
+  return project.catalog?.highlights ?? project.selectedWork?.tools ?? project.tools ?? project.tags;
 }

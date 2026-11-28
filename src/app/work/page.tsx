@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { CatalogProjectCard } from "@/components/catalog-project-card";
 import { WorkCatalog } from "@/components/work-catalog";
-import { projectCategories, projects } from "@/content/projects";
+import { getCatalogProjectHighlights, getCatalogProjectTitle, projectCategories, projects } from "@/content/projects";
 import { getSiteUrl } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 };
 
 const entries = projects.map((project) => {
-  const title = project.catalog?.title ?? project.selectedWork?.title ?? project.title;
-  const highlights = project.catalog?.highlights ?? project.selectedWork?.tools ?? project.tools ?? project.tags;
+  const title = getCatalogProjectTitle(project);
+  const highlights = getCatalogProjectHighlights(project);
   const categories = project.categories.map((category) => projectCategories[category]);
   const searchText = [
     title, project.title, project.summary, ...categories, ...highlights, ...project.tags, ...(project.tools ?? []),

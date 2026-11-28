@@ -9,6 +9,7 @@ type ProjectVideoProps = {
   youtubeWatchUrl: string;
   videoSource?: string;
   showYouTubeFallback?: boolean;
+  detail?: boolean;
 };
 
 const title = "Blockchain-based cardiac monitoring project demo";
@@ -19,13 +20,14 @@ export function ProjectVideo({
   youtubeWatchUrl,
   videoSource,
   showYouTubeFallback = true,
+  detail = false,
 }: ProjectVideoProps) {
   return (
-    <div className="project-video">
+    <div className={detail ? "project-video project-video--detail" : "project-video"}>
       {videoSource ? (
-        <HostedVideo source={videoSource} />
+        <HostedVideo source={videoSource} detail={detail} />
       ) : (
-        <YouTubeVideo id={youtubeId} start={youtubeStart} />
+        <YouTubeVideo id={youtubeId} start={youtubeStart} detail={detail} />
       )}
 
       {showYouTubeFallback && (
@@ -38,7 +40,7 @@ export function ProjectVideo({
   );
 }
 
-function YouTubeVideo({ id, start }: { id: string; start: number }) {
+function YouTubeVideo({ id, start, detail }: { id: string; start: number; detail: boolean }) {
   const [showPlayer, setShowPlayer] = useState(false);
 
   return (
@@ -53,7 +55,7 @@ function YouTubeVideo({ id, start }: { id: string; start: number }) {
             allowFullScreen
           />
         ) : (
-          <VideoPoster onPlay={() => setShowPlayer(true)} />
+          <VideoPoster onPlay={() => setShowPlayer(true)} detail={detail} />
         )}
       </div>
     </div>
@@ -71,10 +73,12 @@ function VideoTitleBar() {
   );
 }
 
-function VideoPoster({ onPlay }: { onPlay: () => void }) {
+function VideoPoster({ onPlay, detail }: { onPlay: () => void; detail: boolean }) {
   return (
     <>
-      <ProjectArt kind="pulse" />
+      {detail ? (
+        <div className="detail-video-trace" aria-hidden="true"><ProjectArt kind="pulse" /><ProjectArt kind="pulse" /></div>
+      ) : <ProjectArt kind="pulse" />}
       <button className="video-play" type="button" aria-label="Play the cardiac monitoring demo" onClick={onPlay}>
         <VideoIcon name="play" />
       </button>
@@ -82,7 +86,7 @@ function VideoPoster({ onPlay }: { onPlay: () => void }) {
   );
 }
 
-function HostedVideo({ source }: { source: string }) {
+function HostedVideo({ source, detail }: { source: string; detail: boolean }) {
   const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
@@ -199,7 +203,7 @@ function HostedVideo({ source }: { source: string }) {
             <ProjectArt kind="pulse" />
             <p className="video-caption" role="status">Video unavailable here. Watch it on YouTube below.</p>
           </>
-        ) : !started && <VideoPoster onPlay={playFromPoster} />}
+        ) : !started && <VideoPoster onPlay={playFromPoster} detail={detail} />}
       </div>
       {!failed && (
         <div className="video-controls" role="group" aria-label="Video controls">
