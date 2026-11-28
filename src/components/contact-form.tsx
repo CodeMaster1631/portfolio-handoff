@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowUpRight, Check, CircleAlert, LoaderCircle, RefreshCw, Send } from "lucide-react";
 import { z } from "zod";
-import { sendContactMessage } from "@/app/contact-action";
-import { contactDeliveryError, contactFields, contactLimits, contactSchema, contactTopics, type ContactResult } from "@/lib/contact-fields";
+import { contactDeliveryError, contactFields, contactLimits, contactResponseSchema, contactSchema, contactTopics } from "@/lib/contact-fields";
 import { Button } from "./button";
-import { ContactTurnstile } from "./contact-turnstile";
+import { ContactRateLimit } from "./contact-rate-limit";
+import { CloudflareAttribution, ContactSecurity } from "./contact-security";
+import { ContactTurnstile, type VerificationState } from "./contact-turnstile";
 
 const fields = [
   { name: "name", label: "Name", placeholder: "Your name", type: "text", autoComplete: "name" },
@@ -14,10 +15,43 @@ const fields = [
   { name: "message", label: "Message", placeholder: "Tell me what’s on your mind…" },
 ] as const;
 
+type ServerError = Extract<z.infer<typeof contactResponseSchema>, { status: "error" }>;
+type ContactResult =
+  | { status: "idle" | "sending" | "sent" }
+  | ServerError
+  | { status: "error"; reason: "network"; message: string; errors?: never }
+  | { status: "rate-limited"; retryAt: number | null };
+
+async function readResult(response: Response): Promise<ContactResult> {
+  const body = await response.text();
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(body);
+  } catch {
+    parsed = null;
+  }
+  const result = contactResponseSchema.safeParse(parsed);
+
+  if (response.status === 429) {
+    const retryAfter = response.headers.get("Retry-After");
+    let duration = null;
+    if (result.success && result.data.status === "rate-limited") duration = result.data.retryAfterMs;
+    else if (retryAfter && /^\d+$/.test(retryAfter)) duration = Number(retryAfter) * 1000;
+    else if (retryAfter) duration = Date.parse(retryAfter) - Date.now();
+
+    return { status: "rate-limited", retryAt: duration !== null && Number.isFinite(duration)
+      ? performance.now() + Math.max(0, duration) : null };
+  }
+
+  if (result.success && response.ok && result.data.status === "sent") return result.data;
+  if (result.success && !response.ok && result.data.status === "error") return result.data;
+  return { status: "error", reason: "server", message: contactDeliveryError };
+}
+
 export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: string; email: string }) {
-  const [result, setResult] = useState<ContactResult | { status: "sending" }>({ status: "idle" });
-  const [token, setToken] = useState<string | null>(null);
-  const [verificationError, setVerificationError] = useState<string | null>(null);
+  const [result, setResult] = useState<ContactResult>({ status: "idle" });
+  const [verification, setVerification] = useState<VerificationState>({ status: "verifying" });
+  const [limitElapsed, setLimitElapsed] = useState(false);
   const [widgetVersion, setWidgetVersion] = useState(0);
   const submitting = useRef(false);
   const previousSubmission = useRef<{ payload: string; id: string } | null>(null);
@@ -26,19 +60,20 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
   const restarting = useRef(false);
   const enabled = Boolean(turnstileSiteKey);
   const sending = result.status === "sending";
+  const rateLimited = result.status === "rate-limited";
+  const token = verification.status === "verified" ? verification.token : null;
   const sendFailure = result.status === "error" && !result.errors;
-  const inlineError = sendFailure ? result.message : verificationError;
   const topicError = result.status === "error" ? result.errors?.subject?.[0] : undefined;
 
-  const acceptToken = useCallback((nextToken: string) => {
-    setToken(nextToken);
-    setVerificationError(null);
+  const limitFinished = useCallback(() => {
+    setResult({ status: "idle" });
+    setLimitElapsed(true);
   }, []);
 
-  const rejectToken = useCallback((message: string) => {
-    setToken(null);
-    setVerificationError(message);
-  }, []);
+  function refreshVerification() {
+    setVerification({ status: "refreshing" });
+    setWidgetVersion((version) => version + 1);
+  }
 
   useEffect(() => {
     if (result.status === "sent") {
@@ -53,7 +88,8 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!enabled || !token || submitting.current) return;
+    if (!enabled || !token || rateLimited || submitting.current) return;
+    setLimitElapsed(false);
 
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -61,7 +97,7 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
 
     if (!input.success) {
       const errors = z.flattenError(input.error).fieldErrors;
-      setResult({ status: "error", message: "Check the highlighted fields.", errors });
+      setResult({ status: "error", reason: "validation", message: "Check the highlighted fields.", errors });
       const firstInvalidField = errors.subject ? "subject" : fields.find(({ name }) => errors[name])?.name;
       if (firstInvalidField) form.querySelector<HTMLElement>(`[name="${firstInvalidField}"]`)?.focus();
       return;
@@ -72,22 +108,27 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
       ? previousSubmission.current.id
       : crypto.randomUUID();
     previousSubmission.current = { payload, id };
-    data.set("submissionId", id);
-    data.set("cf-turnstile-response", token);
-
     submitting.current = true;
-    setToken(null);
     setResult({ status: "sending" });
     try {
-      const response = await sendContactMessage(data);
-      setResult(response);
-      if (response.status === "sent") previousSubmission.current = null;
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...input.data, website: data.get("website"), submissionId: id, token }),
+        signal: AbortSignal.timeout(25000),
+      });
+      const nextResult = await readResult(response);
+      setResult(nextResult);
+      if (nextResult.status === "sent") {
+        previousSubmission.current = null;
+        setVerification({ status: "verifying" });
+      } else {
+        refreshVerification();
+      }
     } catch {
-      setResult({ status: "error", message: contactDeliveryError });
+      setResult({ status: "error", reason: "network", message: "The connection was interrupted. Your message is still here." });
+      refreshVerification();
     } finally {
-      setToken(null);
-      setVerificationError(null);
-      setWidgetVersion((version) => version + 1);
       submitting.current = false;
     }
   }
@@ -107,21 +148,25 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
         }}>
           <ArrowLeft size={16} aria-hidden="true" /> Send another message
         </Button>
+        <CloudflareAttribution verified />
       </div>
     );
   }
 
   const SubmitIcon = sending ? LoaderCircle : sendFailure ? RefreshCw : Send;
+  let errorTitle = "Couldn’t send message.";
+  if (sendFailure && result.reason === "captcha") errorTitle = "Security verification needed.";
+  if (sendFailure && result.reason === "network") errorTitle = "Connection interrupted.";
 
   return (
     <form ref={formRef} className="contact-panel contact-form" method="post" onSubmit={submit} noValidate>
       <p className="sr-only" role="status">
-        {sending ? "Sending your message." : enabled && !token && !inlineError ? "Waiting for security verification." : ""}
+        {sending ? "Sending your message." : limitElapsed ? "The sending limit has expired. You can try again." : ""}
       </p>
-      <fieldset disabled={!enabled || sending} aria-busy={sending}
+      <fieldset disabled={!enabled} aria-busy={sending}
         aria-describedby={enabled ? undefined : "contact-unavailable"}>
         <legend className="sr-only">Send a message</legend>
-        <fieldset className="contact-topics" aria-describedby={topicError ? "contact-topic-error" : undefined}>
+        <fieldset className="contact-topics" disabled={sending} aria-describedby={topicError ? "contact-topic-error" : undefined}>
           <legend>What brings you here?</legend>
           <div className="contact-topic-options">
             {contactTopics.map((topic, index) => (
@@ -143,6 +188,7 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
             placeholder: field.placeholder,
             maxLength: contactLimits[field.name],
             required: true,
+            readOnly: sending,
             "aria-invalid": error ? true : undefined,
             "aria-describedby": error ? `${id}-error` : undefined,
           };
@@ -162,21 +208,28 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
           <label htmlFor="contact-website">Leave this field blank</label>
           <input id="contact-website" name="website" autoComplete="off" tabIndex={-1} />
         </div>
-        {turnstileSiteKey && (
-          <ContactTurnstile key={widgetVersion} siteKey={turnstileSiteKey} onToken={acceptToken} onError={rejectToken} />
-        )}
-        {inlineError && !sending && (
-          <div className="contact-send-error" role="alert">
-            <p><CircleAlert size={18} aria-hidden="true" /> {sendFailure ? "Couldn’t send message." : "Security verification needed."}</p>
-            <p>{inlineError}</p>
-          </div>
-        )}
-        <Button type="submit" disabled={!token}>
+      </fieldset>
+      {sendFailure && (
+        <div className="contact-send-error" role="alert">
+          <p><CircleAlert size={18} aria-hidden="true" /> {errorTitle}</p>
+          <p>{result.message}</p>
+        </div>
+      )}
+      {rateLimited && <ContactRateLimit retryAt={result.retryAt} email={email} onElapsed={limitFinished} />}
+      {turnstileSiteKey && (
+        <ContactSecurity state={verification} retry={refreshVerification}>
+          <ContactTurnstile key={widgetVersion} siteKey={turnstileSiteKey} onStatus={setVerification} />
+        </ContactSecurity>
+      )}
+      <div className="contact-submit" data-sending={sending}>
+        <Button type="submit" disabled={!token || sending || rateLimited}
+          aria-describedby={rateLimited ? "contact-rate-limit" : undefined}>
           {sending ? "Sending…" : sendFailure ? "Try again" : "Send message"}
           <SubmitIcon className={sending ? "contact-spinner" : undefined} size={16} aria-hidden="true" />
         </Button>
-      </fieldset>
-      {inlineError && !sending && <p className="contact-send-alternative">Alternatively, <a href={`mailto:${email}`}>email me directly <ArrowUpRight size={14} aria-hidden="true" /></a></p>}
+      </div>
+      {(sendFailure || verification.status === "failed") && !sending && !rateLimited &&
+        <p className="contact-send-alternative">Alternatively, <a href={`mailto:${email}`}>email me directly <ArrowUpRight size={14} aria-hidden="true" /></a></p>}
       {!enabled && <p className="form-notice" id="contact-unavailable">The contact form is currently unavailable. Please reach me by email.</p>}
       {result.status === "error" && result.errors && <p role="alert" className="field-error">{result.message}</p>}
     </form>

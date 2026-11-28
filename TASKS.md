@@ -29,6 +29,7 @@
 - [x] Redesign the Contact me section with topic choices, direct contact details, and a responsive form panel.
 - [x] Add sending, success, and retry states to the contact form.
 - [x] Integrate Turnstile verification and a persistent Redis contact rate limit.
+- [x] Show contact verification, retry, and server-timed rate-limit states.
 - [ ] Configure production Turnstile and Upstash credentials and test a Vercel preview.
 - [x] Redesign the shared footer with section navigation, external links, and a heart credit.
 - [ ] Add certificate images and credential URLs when available.

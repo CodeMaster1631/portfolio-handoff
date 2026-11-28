@@ -13,12 +13,18 @@ export const contactSchema = z.object({
   message: z.string().trim().min(1, "Enter a message.").max(contactLimits.message, "Enter a message under 4,000 characters."),
 });
 
-export type ContactField = keyof z.infer<typeof contactSchema>;
+const contactFieldErrors = z.partialRecord(contactSchema.keyof(), z.array(z.string()));
 
-export type ContactResult =
-  | { status: "idle" }
-  | { status: "sent"; message: string }
-  | { status: "error"; message: string; errors?: Partial<Record<ContactField, string[]>> };
+export const contactResponseSchema = z.discriminatedUnion("status", [
+  z.object({ status: z.literal("sent") }),
+  z.object({ status: z.literal("rate-limited"), retryAfterMs: z.number().int().positive() }),
+  z.object({
+    status: z.literal("error"),
+    reason: z.enum(["validation", "captcha", "server"]),
+    message: z.string(),
+    errors: contactFieldErrors.optional(),
+  }),
+]);
 
 export function contactFields(data: FormData) {
   return {

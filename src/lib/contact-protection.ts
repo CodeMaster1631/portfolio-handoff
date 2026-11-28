@@ -12,10 +12,13 @@ const recordSubmission = `
   local now = clock[1] * 1000 + math.floor(clock[2] / 1000)
   local window = tonumber(ARGV[1])
   redis.call("ZREMRANGEBYSCORE", KEYS[1], "-inf", now - window)
-  if redis.call("ZCARD", KEYS[1]) >= tonumber(ARGV[2]) then return 0 end
+  if redis.call("ZCARD", KEYS[1]) >= tonumber(ARGV[2]) then
+    local oldest = redis.call("ZRANGE", KEYS[1], 0, 0, "WITHSCORES")
+    return tonumber(oldest[2]) + window - now
+  end
   redis.call("ZADD", KEYS[1], now, ARGV[3])
   redis.call("PEXPIRE", KEYS[1], window)
-  return 1
+  return 0
 `;
 
 const testSecrets = new Set([
@@ -90,7 +93,7 @@ export async function verifyContactToken(config: ContactProtectionConfig, token:
   return "verified";
 }
 
-export async function allowContactSubmission(config: ContactProtectionConfig, address: string) {
+export async function contactRetryAfterMs(config: ContactProtectionConfig, address: string) {
   const ipHash = createHash("sha256").update(address).digest("hex");
   const response = await fetch(config.redisUrl, {
     method: "POST",
@@ -105,6 +108,6 @@ export async function allowContactSubmission(config: ContactProtectionConfig, ad
   });
   if (!response.ok) throw new Error("Contact rate limiter unavailable");
 
-  const data = z.object({ result: z.union([z.literal(0), z.literal(1)]) }).parse(await response.json());
-  return data.result === 1;
+  const data = z.object({ result: z.number().int().min(0).max(windowMs) }).parse(await response.json());
+  return data.result;
 }
