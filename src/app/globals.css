@@ -546,9 +546,6 @@ h1, h2, h3, h4 { color: var(--ink); }
   color: var(--ink);
 }
 
-.profile-heading { text-align: end; }
-.profile-heading .section-badge { margin-inline-start: auto; }
-
 .profile-grid {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -847,10 +844,6 @@ h1, h2, h3, h4 { color: var(--ink); }
 
 .leetcode-highlight p { margin-top: 4px; color: var(--muted); }
 .leetcode-highlight .text-link { margin-inline-start: auto; }
-
-.selected-work-heading { text-align: end; }
-.selected-work-heading .section-badge,
-.selected-work-heading .section-intro { margin-inline-start: auto; }
 
 .selected-work-heading .section-intro {
   margin-top: clamp(14px, 2.8vw, 30px);
@@ -1387,12 +1380,7 @@ h1, h2, h3, h4 { color: var(--ink); }
   line-height: 1;
 }
 
-.work-heading h1 span {
-  display: inline-block;
-  margin-inline-start: .08em;
-  color: var(--accent);
-  transform: translateY(-.53em);
-}
+.work-heading h1 span { color: var(--accent); }
 
 .work-heading .page-intro { margin-top: clamp(12px, 2.3vw, 24px); font-size: clamp(1rem, 2vw, 1.25rem); }
 
@@ -1801,6 +1789,10 @@ h1, h2, h3, h4 { color: var(--ink); }
   #journey { padding-bottom: calc(var(--section-padding) + 24px); }
   #profile { padding-bottom: calc(var(--section-padding) + 20px); }
   #technical-skills { padding-block: calc(var(--section-padding) + 20px); }
+  .profile-heading, .selected-work-heading { text-align: end; }
+  .profile-heading .section-badge,
+  .selected-work-heading .section-badge,
+  .selected-work-heading .section-intro { margin-inline-start: auto; }
 }
 
 @media (max-width: 959px) {
@@ -1842,8 +1834,12 @@ h1, h2, h3, h4 { color: var(--ink); }
   .menu-toggle { width: 44px; height: 44px; font-size: 1.2rem; cursor: pointer; }
   .hero {
     grid-template-columns: minmax(0, 1fr);
-    gap: 23px;
+    row-gap: 36px;
     padding-block: 46px 45px;
+  }
+  .hero-spotlight {
+    border-top: 1px solid var(--border);
+    padding-top: 36px;
   }
   .video-caption { bottom: 10px; left: 12px; }
   .video-play { width: 52px; height: 52px; }
@@ -1868,7 +1864,7 @@ h1, h2, h3, h4 { color: var(--ink); }
     content: "";
   }
   .profile-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 22px; }
-  .portrait { width: min(100%, 460px); margin-inline-start: auto; }
+  .portrait { width: min(100%, 460px); }
   .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .skill-card { min-height: 104px; }
   .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
