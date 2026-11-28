@@ -24,6 +24,7 @@
 - [x] Build the technical toolkit with keyboard-accessible skill tabs, certification cards, and a LeetCode highlight.
 - [x] Refine the Certifications subsection with a smaller heading and sample certificate previews, and add technology logos to the skill tabs.
 - [x] Redesign the homepage Work section with a right-aligned heading, a selected-project carousel, and illustrated placeholder covers.
+- [x] Rebuild the all-work catalog with live search, category counts, grid and list views, and a one-column mobile layout.
 - [x] Redesign the Contact me section with topic choices, direct contact details, and a responsive form panel.
 - [x] Add sending, success, and retry states to the contact form.
 - [x] Integrate Turnstile verification and a persistent Redis contact rate limit.

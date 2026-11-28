@@ -57,14 +57,12 @@ export function ProjectArt({ kind }: { kind: CoverIllustration }) {
 
 type ProjectCoverProps = {
   project: Project;
-  index?: number;
   placeholder?: ReactNode;
   sizes?: string;
 };
 
 export function ProjectCover({
   project,
-  index,
   placeholder,
   sizes = "(max-width: 639px) 90vw, (max-width: 899px) 45vw, 380px",
 }: ProjectCoverProps) {
@@ -78,15 +76,7 @@ export function ProjectCover({
           sizes={sizes}
         />
       ) : (
-        <>
-          {placeholder ?? <ProjectArt kind={project.illustration} />}
-          {index !== undefined && (
-            <div className="mobile-cover-title" aria-hidden="true">
-              <p className="eyebrow">Project / {String(index + 1).padStart(2, "0")}</p>
-              <strong>{project.title}</strong>
-            </div>
-          )}
-        </>
+        placeholder ?? <ProjectArt kind={project.illustration} />
       )}
     </div>
   );
