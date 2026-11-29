@@ -5,6 +5,7 @@ import { contactClientIp, contactRetryAfterMs, getContactProtectionConfig, verif
 
 const unavailable = "The contact form is currently unavailable.";
 const verificationFailed = "Security verification failed. Please complete the new check and try again.";
+const verificationUnavailable = "Security verification is temporarily unavailable. Please try again or email me directly.";
 const submissionSchema = contactSchema.extend({
   website: z.literal(""),
   submissionId: z.uuid(),
@@ -68,7 +69,8 @@ export async function POST(request: Request) {
   if (!address) return contactError(503, "server", unavailable);
 
   try {
-    const verification = await verifyContactToken(protection, submission.data.token, address);
+    const verification = await verifyContactToken(protection, submission.data.token);
+    if (verification === "unavailable") return contactError(503, "server", verificationUnavailable);
     if (verification !== "verified") {
       return contactError(400, "captcha", verification === "expired"
         ? "Security verification expired. Please complete the new check and try again."
@@ -76,7 +78,7 @@ export async function POST(request: Request) {
     }
   } catch {
     console.error("Contact security verification unavailable");
-    return contactError(503, "captcha", "Security verification is temporarily unavailable. Please try again.");
+    return contactError(503, "server", verificationUnavailable);
   }
 
   try {

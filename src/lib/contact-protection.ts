@@ -74,21 +74,48 @@ const siteverifyResponse = z.object({
   "error-codes": z.array(z.string()).optional(),
 });
 
-export async function verifyContactToken(config: ContactProtectionConfig, token: string, address: string) {
+async function requestSiteverify(body: URLSearchParams) {
   const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
     method: "POST",
-    body: new URLSearchParams({ secret: config.secretKey, response: token, remoteip: address }),
+    body,
+    cache: "no-store",
     signal: AbortSignal.timeout(5000),
   });
   if (!response.ok) throw new Error("Contact verification unavailable");
 
   const verification = siteverifyResponse.parse(await response.json());
+  return verification["error-codes"]?.includes("internal-error") ? null : verification;
+}
+
+const siteverifyErrorCodes = new Set([
+  "missing-input-secret", "invalid-input-secret", "missing-input-response", "invalid-input-response",
+  "bad-request", "timeout-or-duplicate",
+]);
+
+export async function verifyContactToken(config: ContactProtectionConfig, token: string) {
+  // Siteverify can validate without remoteip. The trusted request IP is still used for rate limiting.
+  const body = new URLSearchParams({ secret: config.secretKey, response: token, idempotency_key: randomUUID() });
+  const firstAttempt = await requestSiteverify(body).catch(() => null);
+  const verification = firstAttempt ?? await requestSiteverify(body);
+  if (!verification) throw new Error("Contact verification unavailable");
+
   if (!verification.success) {
-    return verification["error-codes"]?.includes("timeout-or-duplicate") ? "expired" : "invalid";
+    const codes = verification["error-codes"]?.filter((code) => siteverifyErrorCodes.has(code)) ?? [];
+    console.warn("Contact Siteverify rejected the token", { codes });
+    if (codes.includes("invalid-input-secret") || codes.includes("missing-input-secret") || codes.includes("bad-request")) {
+      return "unavailable";
+    }
+    return codes.includes("timeout-or-duplicate") ? "expired" : "invalid";
   }
   if (config.localTest && verification.hostname === "example.com") return "verified";
-  if (verification.action !== contactTurnstileAction ||
-    !config.hostnames.includes(verification.hostname?.toLowerCase() ?? "")) return "invalid";
+  if (verification.action !== contactTurnstileAction) {
+    console.warn("Contact Siteverify action mismatch");
+    return "invalid";
+  }
+  if (!config.hostnames.includes(verification.hostname?.toLowerCase() ?? "")) {
+    console.warn("Contact Siteverify hostname mismatch");
+    return "invalid";
+  }
 
   return "verified";
 }
