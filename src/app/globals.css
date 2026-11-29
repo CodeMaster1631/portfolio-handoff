@@ -1208,14 +1208,28 @@ h1, h2, h3, h4 { color: var(--ink); }
 .field-error { margin-top: 5px; color: #ae2b20; font-size: .875rem; }
 .form-notice { margin-top: 12px; color: var(--muted); font-size: .875rem; }
 .contact-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.contact-submit[data-sending="false"] .button.primary:disabled { background: var(--border); color: var(--muted); }
 .contact-submit[data-sending="true"] .button {
   background: #a96159;
   opacity: 1;
+  color: var(--background);
   cursor: progress;
 }
 
 .contact-spinner { animation: contact-spin .75s linear infinite; }
 @keyframes contact-spin { to { transform: rotate(360deg); } }
+
+.contact-verification-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--border);
+  color: var(--muted);
+  font: .875rem/1.4 var(--secondary-font);
+}
 
 .contact-security-attribution {
   display: flex;
@@ -1227,6 +1241,7 @@ h1, h2, h3, h4 { color: var(--ink); }
 .contact-security-attribution img { flex: none; }
 .contact-security-attribution a, .contact-direct-email { text-decoration: underline; text-underline-offset: 3px; }
 .contact-security-attribution a:hover, .contact-direct-email:hover { color: var(--ink); }
+.contact-form > .contact-security-attribution { margin-top: 12px; }
 .contact-success .contact-security-attribution { justify-content: center; }
 
 .contact-rate-limit {

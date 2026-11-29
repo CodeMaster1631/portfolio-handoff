@@ -168,7 +168,7 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
         }}>
           <ArrowLeft size={16} aria-hidden="true" /> Send another message
         </Button>
-        <CloudflareAttribution />
+        <CloudflareAttribution verified />
       </div>
     );
   }
@@ -243,7 +243,8 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
         </div>
       </fieldset>
       {turnstileSiteKey && (
-        <ContactTurnstile key={widgetVersion} siteKey={turnstileSiteKey} onVerification={onVerification} />
+        <ContactTurnstile key={widgetVersion} siteKey={turnstileSiteKey}
+          pending={!token && !verification.error && !sending} onVerification={onVerification} />
       )}
       {verificationError && !sending && (
         <p className="field-error" role="alert">{verificationError}</p>
@@ -263,6 +264,7 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
         </Button>
         {verification.error && !sending && <Button type="button" variant="secondary" onClick={restartVerification}>Retry verification</Button>}
       </div>
+      {enabled && <CloudflareAttribution />}
       {(sendFailure || verificationError) && !sending && !rateLimited &&
         <p className="contact-send-alternative">Alternatively, <a href={`mailto:${email}`}>email me directly <ArrowUpRight size={14} aria-hidden="true" /></a></p>}
       {!enabled && <p className="form-notice" id="contact-unavailable">The contact form is currently unavailable. Please reach me by email.</p>}

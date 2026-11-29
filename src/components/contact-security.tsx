@@ -10,11 +10,11 @@ function TurnstileLegalLinks() {
   );
 }
 
-export function CloudflareAttribution() {
+export function CloudflareAttribution({ verified = false }: { verified?: boolean }) {
   return (
     <div className="contact-security-attribution">
       <Image src={cloudflareLogo} alt="" width={18} height={18} />
-      <span>Verification by Cloudflare</span>
+      <span>{verified ? "Verification by Cloudflare" : "Protected by Cloudflare Turnstile"}</span>
       <TurnstileLegalLinks />
     </div>
   );
