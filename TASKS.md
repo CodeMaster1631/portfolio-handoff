@@ -35,7 +35,7 @@
 - [x] Add sending, success, and retry states to the contact form.
 - [x] Integrate Turnstile verification and a persistent Redis contact rate limit.
 - [x] Show contact verification, retry, and server-timed rate-limit states.
-- [x] Redesign the contact verification states with timed recovery and a single status for CAPTCHA errors.
+- [x] Use Cloudflare’s interaction-only widget below the contact fields with inline feedback for actual errors.
 - [ ] Configure production Turnstile and Upstash credentials and test a Vercel preview.
 - [x] Redesign the shared footer with section navigation, external links, and a heart credit.
 - [ ] Add certificate images and credential URLs when available.

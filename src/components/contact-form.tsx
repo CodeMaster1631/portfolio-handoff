@@ -6,8 +6,8 @@ import { z } from "zod";
 import { contactDeliveryError, contactFields, contactLimits, contactResponseSchema, contactSchema, contactTopics } from "@/lib/contact-fields";
 import { Button } from "./button";
 import { ContactRateLimit } from "./contact-rate-limit";
-import { CloudflareAttribution, ContactSecurity } from "./contact-security";
-import { ContactTurnstile, type VerificationStart, type VerificationState } from "./contact-turnstile";
+import { CloudflareAttribution } from "./contact-security";
+import { ContactTurnstile, type TurnstileVerification } from "./contact-turnstile";
 
 const fields = [
   { name: "name", label: "Name", placeholder: "Your name", type: "text", autoComplete: "name" },
@@ -53,11 +53,11 @@ async function readResult(response: Response): Promise<ContactResult> {
 
 export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: string; email: string }) {
   const [result, setResult] = useState<ContactResult>({ status: "idle" });
-  const [verification, setVerification] = useState<VerificationState>({ status: "checking" });
+  const [verification, setVerification] = useState<TurnstileVerification>({ token: null });
   const [draft, setDraft] = useState(emptyDraft);
   const [touched, setTouched] = useState<Partial<Record<TextField, boolean>>>({});
   const [limitElapsed, setLimitElapsed] = useState(false);
-  const [attempt, setAttempt] = useState<{ version: number; start: VerificationStart }>({ version: 0, start: "checking" });
+  const [widgetVersion, setWidgetVersion] = useState(0);
   const currentVersion = useRef(0);
   const submitting = useRef(false);
   const previousSubmission = useRef<{ payload: string; id: string } | null>(null);
@@ -67,9 +67,9 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
   const enabled = Boolean(turnstileSiteKey);
   const sending = result.status === "sending";
   const rateLimited = result.status === "rate-limited";
-  const token = verification.status === "verified" ? verification.token : null;
+  const { token } = verification;
   const sendFailure = result.status === "error" && result.reason !== "captcha" && !result.errors;
-  const recovering = verification.status === "stalled" || verification.status === "failed";
+  const verificationError = verification.error ?? (result.status === "error" && result.reason === "captcha" ? result.message : undefined);
   const formValid = contactSchema.safeParse(draft).success;
   const canSend = Boolean(token) && formValid && !sending && !rateLimited;
   const topicError = result.status === "error" ? result.errors?.subject?.[0] : undefined;
@@ -79,13 +79,17 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
     setLimitElapsed(true);
   }, []);
 
-  const onVerificationStatus = useCallback((state: VerificationState) => {
-    if (attempt.version === currentVersion.current) setVerification(state);
-  }, [attempt.version]);
+  const onVerification = useCallback((next: TurnstileVerification) => {
+    if (widgetVersion !== currentVersion.current) return;
+    setVerification(next);
+    if (next.token) {
+      setResult((previous) => previous.status === "error" && previous.reason === "captcha" ? { status: "idle" } : previous);
+    }
+  }, [widgetVersion]);
 
-  function restartVerification(start: VerificationStart) {
-    setVerification({ status: start });
-    setAttempt({ version: ++currentVersion.current, start });
+  function restartVerification() {
+    setVerification({ token: null });
+    setWidgetVersion(++currentVersion.current);
   }
 
   useEffect(() => {
@@ -131,23 +135,16 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
         signal: AbortSignal.timeout(25000),
       });
       const nextResult = await readResult(response);
-      if (nextResult.status === "error" && nextResult.reason === "captcha") {
-        // CAPTCHA rejection belongs to the widget status, not the delivery alert.
-        ++currentVersion.current;
-        setResult({ status: "idle" });
-        setVerification({ status: "failed", message: nextResult.message });
-        return;
-      }
       setResult(nextResult);
       if (nextResult.status === "sent") {
         previousSubmission.current = null;
         ++currentVersion.current;
       } else {
-        restartVerification("refreshing");
+        restartVerification();
       }
     } catch {
       setResult({ status: "error", reason: "network", message: "The connection was interrupted. Your message is still here." });
-      restartVerification("refreshing");
+      restartVerification();
     } finally {
       submitting.current = false;
     }
@@ -166,7 +163,7 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
           restarting.current = true;
           setDraft(emptyDraft);
           setTouched({});
-          restartVerification("checking");
+          restartVerification();
           setResult({ status: "idle" });
         }}>
           <ArrowLeft size={16} aria-hidden="true" /> Send another message
@@ -245,6 +242,12 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
           <input id="contact-website" name="website" autoComplete="off" tabIndex={-1} />
         </div>
       </fieldset>
+      {turnstileSiteKey && (
+        <ContactTurnstile key={widgetVersion} siteKey={turnstileSiteKey} onVerification={onVerification} />
+      )}
+      {verificationError && !sending && (
+        <p className="field-error" role="alert">{verificationError}</p>
+      )}
       {sendFailure && (
         <div className="contact-send-error" role="alert">
           <p><CircleAlert size={18} aria-hidden="true" /> {errorTitle}</p>
@@ -252,26 +255,15 @@ export function ContactForm({ turnstileSiteKey, email }: { turnstileSiteKey?: st
         </div>
       )}
       {rateLimited && <ContactRateLimit retryAt={result.retryAt} email={email} onElapsed={limitFinished} />}
-      {turnstileSiteKey && (
-        <ContactSecurity state={verification} email={email} rateLimited={rateLimited}
-          readyToSend={formValid && !rateLimited} sending={sending} retry={() => {
-            formRef.current?.querySelector<HTMLElement>("#contact-security-status")?.focus({ preventScroll: true });
-            restartVerification("retrying");
-          }}>
-          {verification.status !== "failed" && (
-            <ContactTurnstile key={attempt.version} start={attempt.start} siteKey={turnstileSiteKey} onStatus={onVerificationStatus} />
-          )}
-        </ContactSecurity>
-      )}
-      {(!recovering || sending) && <div className="contact-submit" data-sending={sending}>
-        <Button type="submit" disabled={!canSend} data-verifying={enabled && !token && !sending && !rateLimited}
+      <div className="contact-submit" data-sending={sending}>
+        <Button type="submit" disabled={!canSend}
           aria-describedby={rateLimited ? "contact-rate-limit" : undefined}>
-          {sending ? "Sending…" : enabled && !token && !rateLimited ? "Verifying…" : sendFailure ? "Try again" : "Send message"}
-          {(sending || token || !enabled) &&
-            <SubmitIcon className={sending ? "contact-spinner" : undefined} size={16} aria-hidden="true" />}
+          {sending ? "Sending…" : sendFailure ? "Try again" : "Send message"}
+          <SubmitIcon className={sending ? "contact-spinner" : undefined} size={16} aria-hidden="true" />
         </Button>
-      </div>}
-      {sendFailure && !recovering && !sending && !rateLimited &&
+        {verification.error && !sending && <Button type="button" variant="secondary" onClick={restartVerification}>Retry verification</Button>}
+      </div>
+      {(sendFailure || verificationError) && !sending && !rateLimited &&
         <p className="contact-send-alternative">Alternatively, <a href={`mailto:${email}`}>email me directly <ArrowUpRight size={14} aria-hidden="true" /></a></p>}
       {!enabled && <p className="form-notice" id="contact-unavailable">The contact form is currently unavailable. Please reach me by email.</p>}
       {result.status === "error" && result.errors && <p role="alert" className="field-error">{result.message}</p>}
