@@ -1,39 +1,11 @@
-.screen {
-  position: fixed;
-  z-index: 20;
-  inset: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-  background: var(--background);
-  color: var(--muted);
-  font-family: ui-monospace, monospace;
-}
-
-.layout {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  min-height: 100%;
-  padding: clamp(22px, 2.8vw, 40px) clamp(24px, 4.45vw, 64px);
-}
-
-.header, .footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  font-size: clamp(.625rem, .9vw, .8125rem);
-  text-transform: uppercase;
-}
-
-.header > :last-child { text-align: end; }
-.footer > :last-child { flex-shrink: 0; }
-.wordmark { color: var(--ink); font-size: clamp(1.75rem, 3vw, 2.5rem); text-transform: none; }
-
 .content {
   display: grid;
   justify-items: center;
   align-content: center;
-  padding-block: 24px;
+  min-block-size: 65svh;
+  padding: 24px var(--mobile-margin);
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
   text-align: center;
 }
 

@@ -27,8 +27,6 @@
   transition-delay: 0s;
 }
 
-:global(body:has([data-route-loader])) .floating { display: none; }
-
 .toggle {
   display: grid;
   width: var(--button-size);

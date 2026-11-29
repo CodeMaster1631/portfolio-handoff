@@ -50,42 +50,28 @@ function useLoaderPlayback() {
   return { variantIndex, elapsed };
 }
 
-const formatIndex = (index: number) => String(index).padStart(2, "0");
-
 export default function PortfolioLoader() {
   const { variantIndex, elapsed } = useLoaderPlayback();
   const variant = variantIndex === undefined ? undefined : loaderVariants[variantIndex];
 
   return (
-    <div className={styles.screen} data-route-loader>
+    <div>
       <p className="sr-only" role="status">Loading page…</p>
-      <div className={styles.layout} aria-hidden="true">
-        <div className={styles.header}>
-          <span className={`wordmark ${styles.wordmark}`}>ab<span>.</span></span>
-          <span>The Computer Science Series</span>
-        </div>
-
-        <div className={styles.content}>
-          {variant && (
-            <>
-              <LoaderDiagram Diagram={variant.Diagram} elapsed={elapsed} />
-              <div className={styles.metadata}>
-                <p className={styles.category}>{variant.category}</p>
-                <p className={styles.title}>{variant.title}<span>.</span></p>
-                <p className={styles.formula}>{variant.formula}</p>
-                <p className={styles.description}>{variant.description}</p>
-              </div>
-            </>
-          )}
-          <div className={styles.progress}>
-            <div className={styles.track} />
-            <span>Loading experience</span>
-          </div>
-        </div>
-
-        <div className={styles.footer}>
-          <span>Always a student of technology.</span>
-          {variantIndex !== undefined && <span>{formatIndex(variantIndex + 1)} / {formatIndex(loaderVariants.length)}</span>}
+      <div className={styles.content} aria-hidden="true">
+        {variant && (
+          <>
+            <LoaderDiagram Diagram={variant.Diagram} elapsed={elapsed} />
+            <div className={styles.metadata}>
+              <p className={styles.category}>{variant.category}</p>
+              <p className={styles.title}>{variant.title}<span>.</span></p>
+              <p className={styles.formula}>{variant.formula}</p>
+              <p className={styles.description}>{variant.description}</p>
+            </div>
+          </>
+        )}
+        <div className={styles.progress}>
+          <div className={styles.track} />
+          <span>Loading experience</span>
         </div>
       </div>
     </div>

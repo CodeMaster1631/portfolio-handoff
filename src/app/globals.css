@@ -15,9 +15,6 @@ body {
 
 main:focus { outline: none; }
 
-body:has([data-route-loader]) { overflow: hidden; }
-body:has([data-route-loader]) > :is(.site-header-shell, .site-footer, .skip-link) { visibility: hidden; }
-
 .frame {
   width: min(var(--content-width), 100% - 2 * var(--mobile-margin));
   margin-inline: auto;
