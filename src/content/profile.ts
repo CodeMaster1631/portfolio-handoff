@@ -1,4 +1,4 @@
-import { BookOpen, Music, PenLine, Plane } from "lucide-react";
+import { BookOpen, Music, PenLine, Plane, CodeXml } from "lucide-react";
 
 export const profile = {
   name: "Apurva Bhavsar",
