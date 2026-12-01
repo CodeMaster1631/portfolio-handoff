@@ -1426,7 +1426,7 @@ h1, h2, h3, h4 { color: var(--ink); }
 }
 
 .work-heading h1 {
-  margin-top: .06em;
+  margin-top: .28em;
   font-size: clamp(2.5rem, 7.25vw, 6rem);
   line-height: 1;
 }

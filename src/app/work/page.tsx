@@ -37,7 +37,7 @@ export default async function WorkPage({ searchParams }: PageProps<"/work">) {
       <header className="work-heading">
         <div>
           <p className="section-badge">From ideas to reality</p>
-          <h1>My work<span>.</span></h1>
+          <h1 className="section-title">My work<span>.</span></h1>
           <p className="page-intro">Experiments, challenges and ideas brought to life.</p>
         </div>
         <p className="work-total"><strong>{projects.length}</strong> Projects</p>
