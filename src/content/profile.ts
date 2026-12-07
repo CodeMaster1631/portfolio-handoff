@@ -1,4 +1,7 @@
-import { BookOpen, Music, PenLine, Plane, CodeXml } from "lucide-react";
+import { BookOpen, Music, PenLine, Plane } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { SiLeetcode, SiCodechef } from "react-icons/si";
+import type { IconType } from "react-icons";
 
 export const profile = {
   name: "Apurva Bhavsar",
@@ -24,11 +27,11 @@ export const profile = {
     { label: "Travelling", icon: Plane },
   ],
   links: [
-    { label: "GitHub", href: "https://github.com/CodeMaster1631"},
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/apurvabhavsar31" },
-    { label: "LeetCode", href: "https://leetcode.com/u/Polymer1015/" },
-    { label: "CodeChef", href: "https://www.codechef.com/users/apurva_b_31" },
-  ] as readonly { label: string; href: string | null }[],
+    { label: "GitHub", href: "https://github.com/CodeMaster1631", icon: FaGithub},
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/apurvabhavsar31" , icon: FaLinkedin },
+    { label: "LeetCode", href: "https://leetcode.com/u/Polymer1015/", icon: SiLeetcode },
+    { label: "CodeChef", href: "https://www.codechef.com/users/apurva_b_31", icon: SiCodechef },
+  ] as readonly { label: string; href: string | null; icon: IconType }[],
 };
 
 export type EducationEntry = {

@@ -1,6 +1,6 @@
 # Portfolio implementation instructions
 - Use Next.js App Router, TypeScript, Tailwind CSS and semantic accessible HTML. Keep the approved Figma V2 layout and spacing; do not redesign.
-- Use Inter for body/headings, DM Sans for secondary labels and dates. Use design-tokens.json. Buttons hug contents, desktop horizontal padding 16px; preserve comfortable touch targets.
+- Use the shared sans-serif stack in design-tokens.json for all site typography. Buttons hug contents, desktop horizontal padding 16px; preserve comfortable touch targets.
 - Read DESIGN.md and inspect all five Figma frames via the connected Figma integration before implementing. If unavailable, use user-provided exported PNGs and report the limitation.
 - Build routes `/`, `/work`, `/work/[slug]`. Use reusable components for navigation, buttons, education milestones, skill groups, project cards, video and contact form.
 - Keep content in typed data files. Do not invent achievements, metrics, hobbies, social links, video IDs, project URLs or photos. Mark placeholders clearly.

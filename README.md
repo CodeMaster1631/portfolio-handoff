@@ -30,8 +30,8 @@ Set `ENABLE_ROUTE_LOADERS=false` in `.env.local` to hide the animated loading sc
 - Add a record to `src/content/projects.ts` with a unique URL-friendly slug, one or more category keys, a short factual summary, and an illustration. The catalog, filters, detail route, and sitemap use that same list. Add section text, screenshots, or links as they become available.
 - Set a project's `cover` or `screenshots` with a path under `public/` and descriptive alt text. Existing illustrations require no image files.
 - Update `src/content/profile.ts` for the portrait, hobbies, public résumé, and profile links. Add only a résumé PDF approved for public download.
-- The homepage and featured project page play `public/video.webm` in the portfolio player. To replace the source, set `SPOTLIGHT_VIDEO_SRC` to a local public path or a direct HTTPS video URL that supports byte ranges. Use an empty value for YouTube-only playback. Rebuild before serving production so the pre-rendered detail page picks up changes.
-- The local recording and YouTube fallback both start at 1:12. To change the local start, set `SPOTLIGHT_VIDEO_START_SECONDS`. Set it to 0 for a clip that already starts at the desired point.
+- The homepage and featured project page play `public/video.mp4` in the portfolio player. To replace the source, set `SPOTLIGHT_VIDEO_SRC` to a local public path or a direct HTTPS video URL that supports byte ranges. Use an empty value for YouTube-only playback. Rebuild before serving production so the pre-rendered detail page picks up changes.
+- By default, the local recording and YouTube fallback both start at 1:12. To change the local start, set `SPOTLIGHT_VIDEO_START_SECONDS`. Set it to 0 for a clip that already starts at the desired point.
 
 ## Configure contact and production hosting
 
@@ -51,7 +51,7 @@ The homepage, work catalog, and project pages are ready for a first release. Pro
 
 - Use `master` for production and `feature` for ongoing work. Run the checks below with Node.js 24 and npm. Release from a clean checkout of the reviewed commit, with deployment credentials stored in Vercel. Keep `.env.local` and `.vercel/` out of Git.
 - All three résumé PDFs are currently tracked in `public/`. The site links to the general version, and the DE and AIML PDFs can still be opened by their direct URLs. If you only want the general PDF public, move the other copies outside `public/` and commit that change before deployment. Review the linked résumé and the demo video for public sharing. [Next.js public folder](https://nextjs.org/docs/pages/api-reference/file-conventions/public-folder)
-- The demo is a roughly 55 MiB WebM. Test startup and seeking on the hosted site, especially on a phone. If playback is slow, you can optimize the video later or set `SPOTLIGHT_VIDEO_SRC` to an empty value in Vercel for the existing YouTube fallback. [Vercel deployment limits](https://vercel.com/docs/limits)
+- The demo is a roughly 28 MiB MP4. Test startup and seeking on the hosted site, especially on a phone. If playback is slow, you can optimize the video later or set `SPOTLIGHT_VIDEO_SRC` to an empty value in Vercel for the existing YouTube fallback. [Vercel deployment limits](https://vercel.com/docs/limits)
 
 ```bash
 npm ci

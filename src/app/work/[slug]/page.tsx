@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Boxes, Check, CodeXml, Network, ScanLine } from "lucide-react";
 import { ButtonLink } from "@/components/button";
-import { CatalogProjectCard, CatalogProjectCover } from "@/components/catalog-project-card";
+import { CatalogProjectCover } from "@/components/catalog-project-cover";
+import { ProjectCard } from "@/components/project-card";
 import { ProjectMedia } from "@/components/project-media";
 import { ProjectVideo } from "@/components/project-video";
 import {
@@ -175,8 +176,9 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <p>Discover more projects from my portfolio.</p>
           <ul>
             {relatedProjects.map((related) => (
-              <li key={related.slug}><CatalogProjectCard project={related} title={getCatalogProjectTitle(related)}
-                highlights={getCatalogProjectHighlights(related)} headingLevel={3} /></li>
+              <li key={related.slug}><ProjectCard project={related} title={getCatalogProjectTitle(related)}
+                tools={getCatalogProjectHighlights(related)} headingLevel={3}
+                sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1248px) 47vw, 588px" /></li>
             ))}
           </ul>
         </section>

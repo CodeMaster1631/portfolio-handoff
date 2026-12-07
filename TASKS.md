@@ -14,7 +14,8 @@
 - [x] Move the controls inside the player and verify the overlay on desktop and mobile.
 - [x] Add idle auto-hide and verify pointer reveal, pause, and keyboard focus.
 - [x] Update the hero introduction from the supplied reference and verify its responsive layout.
-- [x] Reduce the hero text with one scale setting and use DM Sans for secondary text.
+- [x] Reduce the hero text with one scale setting.
+- [x] Use one sans-serif stack throughout the site, with SF Pro, Inter, and Adwaita Sans in that order.
 - [x] Add the Featured project badge and Spotlight heading, and verify the visible controls below the video.
 - [x] Style the Spotlight summary with topic badges and verify the project and YouTube links.
 - [x] Redesign the Journey timeline using the supplied campus photos and responsive education cards.

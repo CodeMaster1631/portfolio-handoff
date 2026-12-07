@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
-import "@fontsource-variable/dm-sans";
 import { FloatingNavigation } from "@/components/floating-navigation";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { StickyHeader } from "@/components/sticky-header";

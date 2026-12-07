@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { CatalogProjectCard } from "@/components/catalog-project-card";
+import { ProjectCard } from "@/components/project-card";
 import { WorkCatalog } from "@/components/work-catalog";
 import { getCatalogProjectHighlights, getCatalogProjectTitle, projectCategories, projects } from "@/content/projects";
 import { getSiteUrl } from "@/lib/site-config";
@@ -24,7 +24,7 @@ const entries = projects.map((project) => {
     slug: project.slug,
     categories: project.categories,
     searchText,
-    card: <CatalogProjectCard project={project} title={title} highlights={highlights} />,
+    card: <ProjectCard project={project} title={title} tools={highlights} />,
   };
 });
 

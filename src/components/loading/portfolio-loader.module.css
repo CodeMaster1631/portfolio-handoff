@@ -5,7 +5,7 @@
   min-block-size: 65svh;
   padding: 24px var(--mobile-margin);
   color: var(--muted);
-  font-family: ui-monospace, monospace;
+  font-family: var(--body-font);
   text-align: center;
 }
 

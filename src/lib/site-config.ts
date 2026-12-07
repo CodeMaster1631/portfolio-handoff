@@ -20,7 +20,7 @@ export function getSpotlightVideo() {
     ? Number(start)
     : 72;
 
-  const hostedSource = process.env.SPOTLIGHT_VIDEO_SRC?.trim() ?? "/video.webm";
+  const hostedSource = process.env.SPOTLIGHT_VIDEO_SRC?.trim() ?? "/video.mp4";
   const videoSource = hostedSource && getMediaSource(hostedSource, startSeconds);
   const youtubeStart = youtubeId === approvedVideoId ? 72 : 0;
 

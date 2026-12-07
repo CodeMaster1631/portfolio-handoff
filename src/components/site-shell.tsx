@@ -27,14 +27,25 @@ export function SiteHeader() {
 }
 
 export function ProfileLinks() {
-  const links = profile.links.filter((link) => link.href !== null);
-  if (!links.length) return null;
+    const links = profile.links.filter((link) => link.href !== null);
+    if (!links.length) return null;
 
-  return (
-    <>
-      {links.map(({ label, href }) => href && <a href={href} key={label}>{label}</a>)}
-    </>
-  );
+    return (
+        <div className="profile-links">
+            {links.map(({ label, href, icon: Icon }) => (
+                <a
+                    key={label}
+                    href={href!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                >
+                    <Icon size={32} />
+                </a>
+            ))}
+        </div>
+    );
 }
 
 export function SiteFooter() {
@@ -49,9 +60,9 @@ export function SiteFooter() {
           </Link>
           <p className="footer-tagline">Stay curious. Keep building.</p>
           <p className="footer-description">A little corner of the internet, built with purpose.</p>
-          <a className="footer-email-icon" href={emailLink} aria-label="Email Apurva Bhavsar">
-            <Mail size={20} aria-hidden="true" />
-          </a>
+          {/*<a className="footer-email-icon" href={emailLink} aria-label="Email Apurva Bhavsar">*/}
+          {/*  <Mail size={20} aria-hidden="true" />*/}
+          {/*</a>*/}
         </div>
         <nav className="footer-links" aria-labelledby="footer-navigation">
           <h2 className="eyebrow" id="footer-navigation">Navigation</h2>

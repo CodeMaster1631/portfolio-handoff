@@ -13,6 +13,7 @@ type ProjectVideoProps = {
 };
 
 const title = "Blockchain-based cardiac monitoring project demo";
+const fullscreenControlsTimeout = 3000;
 
 export function ProjectVideo({
   youtubeId,
@@ -25,7 +26,7 @@ export function ProjectVideo({
   return (
     <div className={detail ? "project-video project-video--detail" : "project-video"}>
       {videoSource ? (
-        <HostedVideo source={videoSource} detail={detail} />
+        <HostedVideo key={videoSource} source={videoSource} detail={detail} />
       ) : (
         <YouTubeVideo id={youtubeId} start={youtubeStart} detail={detail} />
       )}
@@ -89,8 +90,10 @@ function VideoPoster({ onPlay, detail }: { onPlay: () => void; detail: boolean }
 function HostedVideo({ source, detail }: { source: string; detail: boolean }) {
   const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [aspectRatio, setAspectRatio] = useState<string>();
   const [fullscreen, setFullscreen] = useState(false);
   const [fullscreenAvailable, setFullscreenAvailable] = useState(false);
+  const [fullscreenControlsVisible, setFullscreenControlsVisible] = useState(true);
   const [playback, setPlayback] = useState({ paused: true, muted: false, time: 0, duration: 0 });
   const frame = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -102,15 +105,50 @@ function HostedVideo({ source, detail }: { source: string; detail: boolean }) {
   }, []);
 
   useEffect(() => {
-    if (!fullscreenAvailable) return;
+    const player = frame.current;
+    if (!fullscreenAvailable || !player) return;
 
-    function updateFullscreen() {
-      setFullscreen(document.fullscreenElement === frame.current);
+    let hideTimer: number | undefined;
+    let wasFullscreen = false;
+
+    function showFullscreenControls() {
+      if (document.fullscreenElement !== player) return;
+
+      window.clearTimeout(hideTimer);
+      setFullscreenControlsVisible(true);
+      hideTimer = window.setTimeout(() => setFullscreenControlsVisible(false), fullscreenControlsTimeout);
     }
 
+    const updateFullscreen = () => {
+      const isFullscreen = document.fullscreenElement === player;
+      if (isFullscreen === wasFullscreen) return;
+      wasFullscreen = isFullscreen;
+      setFullscreen(isFullscreen);
+
+      if (isFullscreen) {
+        showFullscreenControls();
+      } else {
+        window.clearTimeout(hideTimer);
+      }
+    };
+
+    const activityEvents = ["pointermove", "pointerdown", "keydown"];
     document.addEventListener("fullscreenchange", updateFullscreen);
-    return () => document.removeEventListener("fullscreenchange", updateFullscreen);
+    for (const event of activityEvents) player.addEventListener(event, showFullscreenControls);
+
+    return () => {
+      window.clearTimeout(hideTimer);
+      document.removeEventListener("fullscreenchange", updateFullscreen);
+      for (const event of activityEvents) player.removeEventListener(event, showFullscreenControls);
+    };
   }, [fullscreenAvailable]);
+
+  function updateVideoDimensions() {
+    const media = video.current;
+    if (media?.videoWidth && media.videoHeight) {
+      setAspectRatio(`${media.videoWidth} / ${media.videoHeight}`);
+    }
+  }
 
   function updatePlayback() {
     const media = video.current;
@@ -181,7 +219,7 @@ function HostedVideo({ source, detail }: { source: string; detail: boolean }) {
   return (
     <div className="video-frame" ref={attachFrame}>
       <VideoTitleBar />
-      <div className="video-panel">
+      <div className="video-panel" style={{ "--hosted-video-ratio": aspectRatio } as CSSProperties}>
         <video
           className="hosted-video"
           ref={video}
@@ -190,6 +228,8 @@ function HostedVideo({ source, detail }: { source: string; detail: boolean }) {
           preload="none"
           playsInline
           hidden={!started || failed}
+          onLoadedMetadata={updateVideoDimensions}
+          onResize={updateVideoDimensions}
           onPlay={updatePlayback}
           onPause={updatePlayback}
           onEnded={updatePlayback}
@@ -206,7 +246,8 @@ function HostedVideo({ source, detail }: { source: string; detail: boolean }) {
         ) : !started && <VideoPoster onPlay={playFromPoster} detail={detail} />}
       </div>
       {!failed && (
-        <div className="video-controls" role="group" aria-label="Video controls">
+        <div className="video-controls" role="group" aria-label="Video controls"
+          data-idle={fullscreen && !playback.paused && !fullscreenControlsVisible ? "" : undefined}>
           <button ref={playButton} className="video-control video-toggle" type="button" onClick={togglePlayback}
             aria-label={playback.paused ? "Play" : "Pause"}>
             <VideoIcon name={playback.paused ? "playCircle" : "pauseCircle"} />
