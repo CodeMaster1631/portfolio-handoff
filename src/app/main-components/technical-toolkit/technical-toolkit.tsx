@@ -57,7 +57,6 @@ function CertificatePreview({ issuer }: { issuer: string }) {
         <p className="certificate-heading">Certificate</p>
         <p className="certificate-recipient">{profile.name}</p>
         <span className="certificate-rules" />
-        <p className="certificate-sample">Sample preview</p>
         <span className="certificate-seal"><Check size={15} strokeWidth={2.25} /></span>
       </div>
     </div>

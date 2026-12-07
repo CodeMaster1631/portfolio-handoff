@@ -35,7 +35,7 @@
   border-radius: 50%;
   background: var(--accent);
   color: #fff;
-  box-shadow: 0 9px 22px rgb(24 24 24 / .24), 0 2px 6px rgb(24 24 24 / .14);
+  box-shadow: 0 9px 22px rgb(24 24 24 / .4), 0 2px 6px rgb(24 24 24 / .14), 0 2px 6px rgb(24 24 24 / .14);
   touch-action: none;
   user-select: none;
   cursor: grab;

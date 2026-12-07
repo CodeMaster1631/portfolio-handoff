@@ -71,7 +71,7 @@ export default function PortfolioLoader() {
         )}
         <div className={styles.progress}>
           <div className={styles.track} />
-          <span>Loading experience</span>
+          <span>Loading...</span>
         </div>
       </div>
     </div>

@@ -12,7 +12,7 @@ const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: { default: `${profile.name} · Technology Portfolio`, template: `%s · ${profile.name}` },
+  title: { default: `${profile.name} · Portfolio`, template: `%s · ${profile.name}` },
   description: profile.introduction,
   icons: { icon: "/icon.svg" },
   openGraph: { type: "website", siteName: `${profile.name} · Technology Portfolio` },
