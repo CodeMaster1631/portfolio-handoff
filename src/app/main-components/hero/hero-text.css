@@ -1,0 +1,52 @@
+/* Set this to 1 for the original hero type sizes. */
+.hero-intro {
+  --hero-text-scale: .8;
+  container-type: inline-size;
+}
+
+h1, h2, h3, h4 { color: var(--ink); }
+
+.hero h1 {
+  font-size: calc(clamp(2rem, 15.5cqi, 5.5rem) * var(--hero-text-scale));
+  font-weight: 640;
+  letter-spacing: -.055em;
+  line-height: 1.02;
+}
+
+.hero-name {
+  display: block;
+  width: min-content;
+  max-width: 100%;
+  margin-top: .14em;
+  color: var(--accent);
+  font-size: calc(clamp(2.5rem, 21.8cqi, 7.75rem) * var(--hero-text-scale));
+  font-weight: 740;
+  letter-spacing: -.06em;
+  line-height: 1.04;
+}
+
+.hero-tagline {
+  margin-block-start: .45em;
+  font-size: max(1rem, calc(clamp(1rem, 6cqi, 2.125rem) * var(--hero-text-scale)));
+  font-weight: 520;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+}
+
+.hero-description {
+  max-width: 23ch;
+  margin-block-start: .72em;
+  color: var(--muted);
+  font-size: max(1rem, calc(clamp(1.0625rem, 4.75cqi, 1.75rem) * var(--hero-text-scale)));
+  line-height: 1.32;
+}
+
+.hero-actions {
+  padding-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 12px;
+}
+
+.hero-actions .button { min-height: 48px; }

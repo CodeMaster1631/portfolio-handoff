@@ -1,0 +1,70 @@
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+  margin-top: 32px;
+}
+
+.portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  background: var(--surface);
+  border-radius: var(--cover-radius);
+  overflow: hidden;
+}
+
+.portrait img { object-fit: cover; }
+
+.portrait > span { margin: 16px; color: var(--muted); text-align: center; }
+
+.profile-copy { max-width: 60ch; }
+
+.profile-copy h3 {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 670;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.profile-copy p {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.profile-interests {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.profile-interests h4 { font-size: 1.125rem; font-weight: 650; }
+
+.profile-hobbies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.profile-hobbies .badge { gap: 6px; }
+
+.profile-hobbies svg {
+  flex: none;
+  color: var(--accent);
+}
+
+@media (min-width: 900px) {
+  #profile { padding-bottom: calc(var(--section-padding) + 20px); }
+  .profile-heading { text-align: end; }
+  .profile-heading .section-badge { margin-inline-start: auto; }
+}
+
+@media (max-width: 767px) {
+  .profile-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 22px; }
+  .portrait { width: min(100%, 460px); }
+}

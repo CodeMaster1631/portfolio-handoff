@@ -1,0 +1,21 @@
+.section-badge {
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: var(--button-radius);
+  background: var(--accent);
+  color: var(--background);
+  font: 500 .875rem/1.4 var(--body-font);
+  text-transform: uppercase;
+  font-weight: bolder;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 500 .875rem/1.4 var(--body-font);
+}

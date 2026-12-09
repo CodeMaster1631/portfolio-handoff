@@ -1,0 +1,11 @@
+.contact-security-attribution {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
+}
+.contact-security-attribution { color: var(--muted); font: .8125rem/1.45 var(--body-font); }
+.contact-security-attribution img { flex: none; }
+
+.contact-security-attribution a { text-decoration: underline; text-underline-offset: 3px; }
+.contact-security-attribution a:hover { color: var(--ink); }

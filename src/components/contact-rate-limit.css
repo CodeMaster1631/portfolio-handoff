@@ -1,0 +1,24 @@
+.contact-rate-limit {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e4c686;
+  border-radius: var(--button-radius);
+  background: #fff5dc;
+  color: #62420b;
+  font-size: .875rem;
+}
+.contact-rate-limit [role="status"] p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+.contact-rate-limit svg { flex: none; }
+.contact-rate-limit [role="timer"] { font-variant-numeric: tabular-nums; }
+.contact-direct-email { display: inline-flex; align-items: center; gap: 4px; width: fit-content; }
+
+.contact-direct-email { text-decoration: underline; text-underline-offset: 3px; }
+.contact-direct-email:hover { color: var(--ink); }

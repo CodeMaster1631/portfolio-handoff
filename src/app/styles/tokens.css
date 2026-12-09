@@ -1,0 +1,18 @@
+/* Portfolio design values from design-tokens.json. */
+:root {
+  --accent: #D83B2D;
+  --ink: #181818;
+  --muted: #626262;
+  --background: #FFFFFF;
+  --surface: #F7F7F5;
+  --border: #E6E6E3;
+  --tint: #FCEDEA;
+  --body-font: -apple-system, BlinkMacSystemFont, "Inter Variable", Inter, "Adwaita Sans", sans-serif;
+  --content-width: 1200px;
+  --mobile-margin: 24px;
+  --section-padding: 64px;
+  --button-padding: 16px;
+  --button-radius: 8px;
+  --cover-radius: 12px;
+  --video-ratio: 16 / 9;
+}

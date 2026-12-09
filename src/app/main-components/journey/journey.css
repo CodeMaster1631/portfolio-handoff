@@ -1,0 +1,118 @@
+#journey .section-intro {
+  margin-top: 20px;
+  font-size: 1.125rem;
+}
+
+.education-list {
+  --education-gap: clamp(12px, 2vw, 24px);
+  --education-track-space: 52px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--education-gap);
+  margin-top: 38px;
+  padding-top: var(--education-track-space);
+}
+
+.education-list::before {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  left: 11px;
+  height: 2px;
+  background: var(--border);
+  content: "";
+}
+
+.education-milestone {
+  position: relative;
+  min-width: 0;
+}
+
+.education-milestone::before {
+  position: absolute;
+  top: calc(-1 * var(--education-track-space));
+  left: 0;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  border: 6px solid var(--tint);
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+
+.education-milestone:last-child::before {
+  border-color: var(--accent);
+  background: var(--background);
+}
+
+.education-years {
+  color: var(--muted);
+  font: 500 1rem/1.4 var(--body-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.education-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  margin-block: 10px 12px;
+  border-radius: var(--cover-radius);
+  background: var(--surface);
+}
+
+.education-photo img { object-fit: cover; }
+
+.education-milestone:last-child .education-stage {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.education-milestone h3 {
+  margin-block: 9px 6px;
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  line-height: 1.25;
+  font-weight: 670;
+  letter-spacing: -.025em;
+}
+
+.education-description { color: var(--muted); }
+
+.education-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.education-result {
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  #journey { padding-bottom: calc(var(--section-padding) + 24px); }
+}
+
+@media (max-width: 767px) {
+  .education-list {
+    --education-gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 28px;
+    padding-top: 0;
+  }
+  .education-list::before { display: none; }
+  .education-milestone { padding-inline-start: 32px; }
+  .education-milestone::before { top: 0; }
+  .education-milestone:not(:last-child)::after {
+    position: absolute;
+    top: 11px;
+    left: 10px;
+    width: 2px;
+    height: calc(100% + var(--education-gap));
+    background: var(--border);
+    content: "";
+  }
+}

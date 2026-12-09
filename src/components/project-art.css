@@ -1,0 +1,14 @@
+.cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--video-ratio);
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--cover-radius);
+}
+
+.cover img { object-fit: cover; }
+
+.art { width: min(75%, 280px); max-height: 86%; }
+.art-pulse { color: var(--accent); }

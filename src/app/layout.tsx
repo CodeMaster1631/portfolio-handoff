@@ -4,7 +4,6 @@ import { FloatingNavigation } from "@/components/floating-navigation";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { StickyHeader } from "@/components/sticky-header";
 import { profile } from "@/content/profile";
-import { designStyle } from "@/lib/design-style";
 import { getSiteUrl } from "@/lib/site-config";
 import "./globals.css";
 
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" style={designStyle}>
+    <html lang="en">
       <body>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <StickyHeader><SiteHeader /></StickyHeader>
