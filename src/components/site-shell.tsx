@@ -1,6 +1,6 @@
-import { ArrowDown, ArrowUp, Heart, Mail } from "lucide-react";
+import { ArrowDown, ArrowUp, Heart } from "lucide-react";
 import Link from "next/link";
-import { headerNavigation, sectionNavigation } from "@/content/navigation";
+import { headerNavigation, sectionNavigation, siteTopId } from "@/content/navigation";
 import { profile } from "@/content/profile";
 import { Arrow } from "./arrow";
 import { MobileNavigation } from "./mobile-navigation";
@@ -60,9 +60,6 @@ export function SiteFooter() {
           </Link>
           <p className="footer-tagline">Stay curious. Keep building.</p>
           <p className="footer-description">A little corner of the internet, built with purpose.</p>
-          {/*<a className="footer-email-icon" href={emailLink} aria-label="Email Apurva Bhavsar">*/}
-          {/*  <Mail size={20} aria-hidden="true" />*/}
-          {/*</a>*/}
         </div>
         <nav className="footer-links" aria-labelledby="footer-navigation">
           <h2 className="eyebrow" id="footer-navigation">Navigation</h2>
@@ -90,7 +87,7 @@ export function SiteFooter() {
           <p>© {new Date().getFullYear()} {profile.name}</p>
           <p className="footer-made-with">Made with <Heart size={14} aria-hidden="true" /><span className="sr-only">love</span></p>
         </div>
-        <a className="footer-back-to-top" href="#top">
+        <a className="footer-back-to-top" href={`#${siteTopId}`}>
           Back to top <span><ArrowUp size={16} aria-hidden="true" /></span>
         </a>
       </div>
