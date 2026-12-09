@@ -11,3 +11,11 @@ export type SpotlightVideo = {
     youtubeWatchUrl: string;
     videoSource: string | undefined;
 }
+
+export type TechnicalToolkitProps = {
+    leetCodeUrl?: string | null;
+}
+
+export type CertificatePreviewProps = {
+    issuer: string;
+}

@@ -21,6 +21,10 @@ npm run dev
 
 Open the local URL printed by Next.js. To check a change, run `npm run lint`, `npm run typecheck`, and `npm run build`. Run `npm start` to serve the production build.
 
+## Search indexing
+
+Set `SITE_URL` to the public HTTPS origin before the production build. Canonical URLs, social preview URLs, structured data, and the sitemap use this origin. After deployment, submit `/sitemap.xml` in [Google Search Console](https://search.google.com/search-console) and use URL Inspection to check the homepage and a project page.
+
 ## Toggle animated loading screens
 
 Set `ENABLE_ROUTE_LOADERS=false` in `.env.local` to hide the animated loading screens on the homepage, work catalog, and project pages. Set it to `true` or leave it unset to show a randomly selected design when a route needs time to load. Restart `npm run dev` after editing the file. On Vercel, set the variable for Preview or Production and redeploy so pre-rendered pages pick up the change.

@@ -1,4 +1,3 @@
-import { ProfileLinks } from "@/components/site-shell";
 import { profile } from "@/content/profile";
 import { Button, ButtonLink } from "@/components/button";
 

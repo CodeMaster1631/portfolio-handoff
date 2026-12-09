@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Boxes, Check, CodeXml, Network, ScanLine } from "lucide-react";
 import { ButtonLink } from "@/components/button";
 import { CatalogProjectCover } from "@/components/catalog-project-cover";
+import { JsonLd } from "@/components/json-ld";
 import { ProjectCard } from "@/components/project-card";
 import { ProjectMedia } from "@/components/project-media";
 import { ProjectVideo } from "@/components/project-video";
@@ -13,6 +14,7 @@ import {
   spotlightTopics, type Project,
 } from "@/content/projects";
 import { skillGroups } from "@/content/toolkit";
+import { getPageMetadata } from "@/lib/seo";
 import { getSiteUrl, getSpotlightVideo } from "@/lib/site-config";
 
 export const dynamicParams = false;
@@ -29,12 +31,11 @@ function findProject(slug: string) {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const project = findProject((await params).slug);
-  return {
+  return getPageMetadata({
+    path: projectPath(project),
     title: project.title,
     description: project.summary,
-    alternates: getSiteUrl() ? { canonical: projectPath(project) } : undefined,
-    openGraph: { title: project.title, description: project.summary },
-  };
+  });
 }
 
 function getRelatedProjects(project: Project) {
@@ -58,6 +59,15 @@ function ToolMark({ name }: { name: string }) {
 
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
   const project = findProject((await params).slug);
+  const origin = getSiteUrl();
+  const breadcrumbs = origin && {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "My work", item: new URL("/work", origin).href },
+      { "@type": "ListItem", position: 2, name: project.title, item: new URL(projectPath(project), origin).href },
+    ],
+  };
   const featured = project.slug === spotlight.slug;
   const video = featured ? getSpotlightVideo() : null;
   const categories = project.categories.map((category) => projectCategories[category]);
@@ -95,6 +105,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
   return (
     <article className="frame inner-page detail-page">
+      {breadcrumbs && <JsonLd data={breadcrumbs} />}
       <Link className="work-back-link" href="/work"><ArrowLeft size={16} aria-hidden="true" /> Back to all projects</Link>
       <header className="detail-heading">
         <div className="detail-badges">
