@@ -43,10 +43,10 @@ export function ProjectArt({ kind }: { kind: CoverIllustration }) {
   }
 
   return (
-    <svg className="art" viewBox="0 0 240 140" aria-hidden="true">
-      <rect x="11" y="4" width="218" height="132" rx="7" fill="white" stroke="#c8c8c3" strokeWidth="2" />
-      <path d="M12 26h216" stroke="#e0e0de" strokeWidth="2" />
-      <g fill="#e3e3e0">
+    <svg className="art art-window" viewBox="0 0 240 140" aria-hidden="true">
+      <rect x="11" y="4" width="218" height="132" rx="7" fill="var(--background)" stroke="var(--window-outline)" strokeWidth="2" />
+      <path d="M12 26h216" stroke="var(--window-divider)" strokeWidth="2" />
+      <g fill="var(--window-block)">
         <rect x="22" y="38" width="47" height="86" rx="4" /><rect x="81" y="38" width="137" height="34" rx="4" />
         <rect x="81" y="82" width="64" height="42" rx="4" />
       </g>

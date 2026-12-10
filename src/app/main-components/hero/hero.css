@@ -1,0 +1,14 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr .96fr;
+  gap: clamp(32px, 4.5vw, 72px);
+  padding-block: 64px 78px;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 36px;
+    padding-block: 46px 45px;
+  }
+}

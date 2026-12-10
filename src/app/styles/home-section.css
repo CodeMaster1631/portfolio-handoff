@@ -1,0 +1,35 @@
+.home-section {
+  border-top: 1px solid var(--border);
+  padding-block: var(--section-padding);
+  scroll-margin-top: 12px;
+}
+
+.home-section h2 {
+  margin-top: 12px;
+  font-size: clamp(1.875rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+.section-intro {
+  margin-top: 11px;
+  max-width: 58ch;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.home-section .section-title {
+  margin-top: .28em;
+  font-size: clamp(3.375rem, 7.1vw, 6.25rem);
+  font-weight: 750;
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+
+.section-title span { color: var(--accent); }
+
+@media (max-width: 767px) {
+  .home-section { padding-block: 44px; }
+  .home-section h2 { margin-top: 9px; }
+}

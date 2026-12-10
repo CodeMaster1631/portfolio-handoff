@@ -1,0 +1,40 @@
+html { background: var(--background); }
+
+body {
+  background: var(--background);
+  color: var(--ink);
+  font: 1rem/1.5 var(--body-font);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+main:focus { outline: none; }
+
+.frame {
+  width: min(var(--content-width), 100% - 2 * var(--mobile-margin));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--background);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

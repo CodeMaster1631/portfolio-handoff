@@ -4,8 +4,9 @@ import { profile } from "@/content/profile";
 import { certifications } from "@/content/toolkit";
 import { Arrow } from "@/components/arrow";
 import { SkillTabs } from "@/components/skill-tabs";
+import type { CertificatePreviewProps, TechnicalToolkitProps } from "../types/types";
 
-export function TechnicalToolkit({ leetCodeUrl }: { leetCodeUrl?: string | null }) {
+export function TechnicalToolkit({ leetCodeUrl }: TechnicalToolkitProps) {
   return (
     <section className="home-section" id="technical-skills" aria-labelledby="skills-title">
       <p className="section-badge">My toolkit</p>
@@ -49,7 +50,7 @@ export function TechnicalToolkit({ leetCodeUrl }: { leetCodeUrl?: string | null 
   );
 }
 
-function CertificatePreview({ issuer }: { issuer: string }) {
+function CertificatePreview({ issuer }: CertificatePreviewProps) {
   return (
     <div className="certificate-paper" role="img" aria-label="Illustrative certificate preview">
       <div className="certificate-content" aria-hidden="true">

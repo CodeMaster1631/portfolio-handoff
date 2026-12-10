@@ -1,0 +1,38 @@
+.selected-work-heading .section-intro {
+  margin-top: clamp(14px, 2.8vw, 30px);
+  font-size: 1.125rem;
+}
+
+.selected-projects { margin-top: 22px; }
+
+.selected-projects-heading,
+.all-work-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.selected-projects-heading h3,
+.all-work-callout h3 {
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  font-weight: 680;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+
+.all-work-callout {
+  flex-wrap: wrap;
+  margin-top: clamp(24px, 5vw, 52px);
+  padding: clamp(16px, 2.2vw, 24px);
+  border-radius: var(--cover-radius);
+  background: var(--surface);
+}
+
+.all-work-callout p { margin-top: 6px; color: var(--muted); }
+
+@media (min-width: 900px) {
+  .selected-work-heading { text-align: end; }
+  .selected-work-heading .section-badge,
+  .selected-work-heading .section-intro { margin-inline-start: auto; }
+}

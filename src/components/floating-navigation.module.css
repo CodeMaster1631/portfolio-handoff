@@ -34,8 +34,8 @@
   place-items: center;
   border-radius: 50%;
   background: var(--accent);
-  color: #fff;
-  box-shadow: 0 9px 22px rgb(24 24 24 / .4), 0 2px 6px rgb(24 24 24 / .14), 0 2px 6px rgb(24 24 24 / .14);
+  color: var(--on-accent);
+  box-shadow: 0 9px 22px rgb(24 24 24 / .24), 0 2px 6px rgb(24 24 24 / .14);
   touch-action: none;
   user-select: none;
   cursor: grab;
@@ -58,11 +58,11 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 12px;
-  border: 1px solid #e8e8e5;
+  border: 1px solid light-dark(#e8e8e5, #6a605c);
   border-radius: 16px;
-  background: #fff;
+  background: var(--background);
   color: var(--ink);
-  box-shadow: 0 6px 22px rgb(24 24 24 / .1);
+  box-shadow: 0 6px 22px light-dark(rgb(24 24 24 / .1), rgb(0 0 0 / .45));
   visibility: hidden;
   opacity: 0;
   pointer-events: none;

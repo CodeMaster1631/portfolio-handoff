@@ -1,10 +1,10 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 
 const accent = "var(--accent)";
 const muted = "var(--muted)";
 const border = "var(--border)";
 const surface = "var(--surface)";
-const onAccent = "#fff";
+const onAccent = "var(--on-accent)";
 const diagramWidth = 420;
 const diagramHeight = 182;
 
@@ -20,7 +20,7 @@ type LoaderVariant = {
 function CenteredLabel({ x = 210, y, children, fill = muted, size = 10 }: {
   x?: number;
   y: number;
-  children: React.ReactNode;
+  children: ReactNode;
   fill?: string;
   size?: number;
 }) {

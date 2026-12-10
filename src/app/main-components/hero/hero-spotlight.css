@@ -1,0 +1,60 @@
+.hero-spotlight { container-type: inline-size; }
+
+.spotlight-title {
+  margin-block: .12em .36em;
+  font-size: calc(clamp(2.625rem, 19cqi, 7rem) * 0.7);
+  font-weight: 750;
+  line-height: .98;
+  letter-spacing: -.06em;
+}
+
+.spotlight-title span { color: var(--accent); }
+
+.spotlight-project-title {
+  margin-top: 16px;
+  font-size: clamp(1.25rem, 4.3cqi, 1.5rem);
+  font-weight: 680;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+
+.spotlight-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.spotlight-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 8px;
+  margin-top: 20px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.spotlight-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 4px;
+}
+
+.spotlight-links .text-link { font-size: clamp(.8125rem, 4.3cqi, 1rem); }
+
+.spotlight-watch-link {
+  color: var(--muted);
+  font: clamp(.8125rem, 4.3cqi, .875rem)/1.4 var(--body-font);
+}
+
+.spotlight-watch-link:hover { text-decoration: underline; }
+
+@media (max-width: 767px) {
+  .hero-spotlight {
+    border-top: 1px solid var(--border);
+    padding-top: 36px;
+  }
+}

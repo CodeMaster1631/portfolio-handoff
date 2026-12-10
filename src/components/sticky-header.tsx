@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { siteTopId } from "@/content/navigation";
 
 export function StickyHeader({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -52,7 +53,7 @@ export function StickyHeader({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <span className="site-top" id="top" ref={marker} aria-hidden="true" />
+      <span className="site-top" id={siteTopId} ref={marker} aria-hidden="true" />
       <div className="site-header-shell" data-stuck={stuck} onClickCapture={rememberSection}>
         <div className="site-header-bar">{children}</div>
       </div>

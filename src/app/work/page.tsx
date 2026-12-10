@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { WorkCatalog } from "@/components/work-catalog";
 import { getCatalogProjectHighlights, getCatalogProjectTitle, projectCategories, projects } from "@/content/projects";
-import { getSiteUrl } from "@/lib/site-config";
+import { getPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "My work",
+export const metadata = getPageMetadata({
+  path: "/work",
+  title: "Software, AI & Data Engineering Projects",
   description: "Explore Apurva Bhavsar’s projects across software development, AI, machine learning, and data engineering.",
-  alternates: getSiteUrl() ? { canonical: "/work" } : undefined,
-};
+});
 
 const entries = projects.map((project) => {
   const title = getCatalogProjectTitle(project);

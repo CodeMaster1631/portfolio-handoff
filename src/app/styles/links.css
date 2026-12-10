@@ -1,0 +1,28 @@
+.eyebrow {
+  color: var(--accent);
+  font: .75rem/1.4 var(--body-font);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+.text-link {
+  color: var(--accent);
+  font-weight: 550;
+  font-size: .875rem;
+}
+
+a.text-link:hover { text-decoration: underline; }
+
+.inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-block-start: 12px;
+  font-size: .875rem;
+}
+
+.inline-links:empty { display: none; }
+
+.inline-links a:hover,
+.eyebrow a:hover { text-decoration: underline; }

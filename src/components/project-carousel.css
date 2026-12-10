@@ -1,0 +1,34 @@
+.project-carousel-controls { display: flex; flex: none; gap: 8px; }
+
+.project-carousel-controls button {
+  display: grid;
+  min-width: 52px;
+  min-height: 44px;
+  place-items: center;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.project-carousel-controls button[aria-disabled="true"] { opacity: .5; cursor: default; }
+.project-carousel-controls button[aria-disabled="false"]:hover { border-color: var(--ink); }
+
+.project-carousel-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 38.2%;
+  gap: clamp(12px, 1.6vw, 20px);
+  overflow-x: auto;
+  margin-top: clamp(14px, 3vw, 26px);
+  padding-block: 4px 12px;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+}
+
+.project-carousel-track > li { min-width: 0; scroll-snap-align: start; }
+.project-carousel-track > li:last-child { scroll-snap-align: end; }
+
+@media (max-width: 599px) {
+  .project-carousel-track { grid-auto-columns: 84%; }
+}

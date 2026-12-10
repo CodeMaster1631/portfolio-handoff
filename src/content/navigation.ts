@@ -1,3 +1,5 @@
+export const siteTopId = "top";
+
 const sections = [
   { id: "journey", label: "Journey" },
   { id: "profile", label: "My Profile", headerLabel: "Profile" },

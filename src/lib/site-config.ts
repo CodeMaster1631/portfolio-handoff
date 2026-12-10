@@ -26,7 +26,10 @@ export function getSpotlightVideo() {
 
   const youtubeWatchUrl = `https://www.youtube.com/watch?v=${youtubeId}&t=${youtubeStart}s`;
 
-  return { youtubeId, youtubeStart, youtubeWatchUrl, videoSource: videoSource || undefined };
+  // The bundled MP4 uses non-square pixels. Both recordings display at 8:5.
+  const videoAspectRatio = videoSource && /^\/video\.(mp4|webm)([?#]|$)/.test(videoSource) ? "8 / 5" : undefined;
+
+  return { youtubeId, youtubeStart, youtubeWatchUrl, videoSource: videoSource || undefined, videoAspectRatio };
 }
 
 function getMediaSource(source: string, startSeconds: number) {
