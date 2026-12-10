@@ -4,13 +4,13 @@
 .detail-media-switch button {
   min-height: 44px;
   padding: 5px 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   border-radius: var(--button-radius);
   color: var(--muted);
   font: 650 .875rem/1.4 var(--body-font);
   cursor: pointer;
 }
-.detail-media-switch button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: white; }
+.detail-media-switch button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 .detail-media-switch button:hover { border-color: var(--accent); }
 
 .detail-cover .cover { container-type: inline-size; background: var(--surface); }

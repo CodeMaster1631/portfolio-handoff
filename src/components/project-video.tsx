@@ -8,6 +8,7 @@ type ProjectVideoProps = {
   youtubeStart: number;
   youtubeWatchUrl: string;
   videoSource?: string;
+  videoAspectRatio?: string;
   showYouTubeFallback?: boolean;
   detail?: boolean;
 };
@@ -20,13 +21,14 @@ export function ProjectVideo({
   youtubeStart,
   youtubeWatchUrl,
   videoSource,
+  videoAspectRatio,
   showYouTubeFallback = true,
   detail = false,
 }: ProjectVideoProps) {
   return (
     <div className={detail ? "project-video project-video--detail" : "project-video"}>
       {videoSource ? (
-        <HostedVideo key={videoSource} source={videoSource} detail={detail} />
+        <HostedVideo key={videoSource} source={videoSource} aspectRatio={videoAspectRatio} detail={detail} />
       ) : (
         <YouTubeVideo id={youtubeId} start={youtubeStart} detail={detail} />
       )}
@@ -87,10 +89,10 @@ function VideoPoster({ onPlay, detail }: { onPlay: () => void; detail: boolean }
   );
 }
 
-function HostedVideo({ source, detail }: { source: string; detail: boolean }) {
+function HostedVideo({ source, aspectRatio, detail }: { source: string; aspectRatio?: string; detail: boolean }) {
   const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [aspectRatio, setAspectRatio] = useState<string>();
+  const [measuredAspectRatio, setMeasuredAspectRatio] = useState<string>();
   const [fullscreen, setFullscreen] = useState(false);
   const [fullscreenAvailable, setFullscreenAvailable] = useState(false);
   const [fullscreenControlsVisible, setFullscreenControlsVisible] = useState(true);
@@ -144,9 +146,10 @@ function HostedVideo({ source, detail }: { source: string; detail: boolean }) {
   }, [fullscreenAvailable]);
 
   function updateVideoDimensions() {
+    if (aspectRatio) return;
     const media = video.current;
     if (media?.videoWidth && media.videoHeight) {
-      setAspectRatio(`${media.videoWidth} / ${media.videoHeight}`);
+      setMeasuredAspectRatio(`${media.videoWidth} / ${media.videoHeight}`);
     }
   }
 
@@ -219,7 +222,7 @@ function HostedVideo({ source, detail }: { source: string; detail: boolean }) {
   return (
     <div className="video-frame" ref={attachFrame}>
       <VideoTitleBar />
-      <div className="video-panel" style={{ "--hosted-video-ratio": aspectRatio } as CSSProperties}>
+      <div className="video-panel" style={{ "--hosted-video-ratio": aspectRatio ?? measuredAspectRatio } as CSSProperties}>
         <video
           className="hosted-video"
           ref={video}

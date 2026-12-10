@@ -8,7 +8,7 @@
 .skill-tab {
   min-height: 44px;
   padding-inline: 16px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   background: var(--background);
   cursor: pointer;
 }
@@ -51,7 +51,12 @@
   color: var(--accent);
 }
 
-.skill-mark img { object-fit: contain; }
+.skill-mark img {
+  border-radius: 4px;
+  background: var(--logo-matte);
+  box-shadow: 0 0 0 3px var(--logo-matte);
+  object-fit: contain;
+}
 
 @media (max-width: 959px) {
   .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

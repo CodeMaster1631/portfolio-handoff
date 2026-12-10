@@ -4,7 +4,7 @@ const accent = "var(--accent)";
 const muted = "var(--muted)";
 const border = "var(--border)";
 const surface = "var(--surface)";
-const onAccent = "#fff";
+const onAccent = "var(--on-accent)";
 const diagramWidth = 420;
 const diagramHeight = 182;
 

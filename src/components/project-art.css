@@ -12,3 +12,8 @@
 
 .art { width: min(75%, 280px); max-height: 86%; }
 .art-pulse { color: var(--accent); }
+.art-window {
+  --window-outline: light-dark(#C8C8C3, #6A605C);
+  --window-divider: light-dark(#E0E0DE, #3D3734);
+  --window-block: light-dark(#E3E3E0, #211F1E);
+}

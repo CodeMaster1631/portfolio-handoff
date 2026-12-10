@@ -3,7 +3,7 @@
   padding: 6px 10px;
   border-radius: var(--button-radius);
   background: var(--accent);
-  color: var(--background);
+  color: var(--on-accent);
   font: 500 .875rem/1.4 var(--body-font);
   text-transform: uppercase;
   font-weight: bolder;

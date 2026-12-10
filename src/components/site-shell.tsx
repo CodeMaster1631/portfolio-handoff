@@ -4,6 +4,7 @@ import { headerNavigation, sectionNavigation, siteTopId } from "@/content/naviga
 import { profile } from "@/content/profile";
 import { Arrow } from "./arrow";
 import { MobileNavigation } from "./mobile-navigation";
+import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   return (
@@ -11,15 +12,16 @@ export function SiteHeader() {
       <Link className="wordmark" href="/" aria-label="Apurva Bhavsar home">
         ab<span>.</span>
       </Link>
-      <nav className="desktop-nav" aria-label="Main navigation">
-        {headerNavigation.map(({ label, href }) => (
-          <Link key={href} href={href} className={href === "/#contact" ? "button primary" : undefined}>
-            {label}{href === "/work"}
-          </Link>
-        ))}
-      </nav>
-      <div className="mobile-controls">
-        <Link href="/#contact" className="button primary">Contact me</Link>
+      <div className="header-actions">
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {headerNavigation.map(({ label, href }) => (
+            <Link key={href} href={href} className={href === "/#contact" ? "button primary" : undefined}>
+              {label}{href === "/work"}
+            </Link>
+          ))}
+        </nav>
+        <Link href="/#contact" className="button primary mobile-contact">Contact me</Link>
+        <ThemeToggle />
         <MobileNavigation links={headerNavigation} />
       </div>
     </header>

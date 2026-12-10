@@ -99,6 +99,11 @@
   overflow-wrap: anywhere;
 }
 .detail-tech-grid svg { color: var(--accent); }
+.detail-tech-grid img {
+  border-radius: 3px;
+  background: var(--logo-matte);
+  box-shadow: 0 0 0 2px var(--logo-matte);
+}
 
 .detail-related {
   margin-top: clamp(32px, 5vw, 56px);

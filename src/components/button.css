@@ -13,9 +13,9 @@
   text-align: center;
 }
 
-.button.primary { background: var(--accent); color: var(--background); }
-.button.primary:not(:disabled):hover { background: #b72c21; }
-.button.secondary { background: var(--background); border-color: var(--border); }
+.button.primary { background: var(--accent); color: var(--on-accent); }
+.button.primary:not(:disabled):hover { background: var(--accent-hover); }
+.button.secondary { background: var(--background); border-color: var(--control-border); }
 .button.secondary:not(:disabled):hover { border-color: var(--ink); }
 .button:disabled { cursor: default; }
 .button.secondary:disabled { color: var(--muted); }

@@ -1,4 +1,5 @@
 .video-panel {
+  --video-backdrop: #181818;
   position: relative;
   display: grid;
   place-items: center;
@@ -21,7 +22,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  background: var(--ink);
+  background: var(--video-backdrop);
   object-fit: contain;
 }
 
@@ -59,7 +60,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #c7c7c4;
+  background: light-dark(#c7c7c4, #716765);
 }
 
 .video-window-dots > span:first-child { background: var(--accent); }
@@ -95,7 +96,8 @@
   background: transparent;
   cursor: pointer;
   --seek-progress: 0%;
-  --seek-track: linear-gradient(to right, var(--accent) var(--seek-progress), #d8d8d8 var(--seek-progress));
+  --seek-track: linear-gradient(to right, var(--accent) var(--seek-progress),
+    light-dark(#d8d8d8, #6a605c) var(--seek-progress));
 }
 
 .video-seek:disabled { cursor: default; }
@@ -159,13 +161,13 @@
   place-items: center;
   width: 64px;
   height: 64px;
-  background: rgb(24 24 24 / 86%);
+  background: light-dark(rgb(24 24 24 / 86%), #F4F1EE);
   border-radius: 50%;
-  color: white;
+  color: light-dark(white, #161514);
   cursor: pointer;
 }
 
-.video-play:hover { background: var(--accent); }
+.video-play:hover { background: var(--accent); color: var(--on-accent); }
 .video-play svg { transform: translateX(1px); }
 
 .video-caption {
@@ -181,7 +183,7 @@
   background:
     linear-gradient(to right, #ffffff19 1px, transparent 1px) center / 8.33% 100%,
     linear-gradient(to bottom, #ffffff19 1px, transparent 1px) center / 100% 16.66%,
-    var(--ink);
+    var(--video-backdrop);
 }
 .detail-video-trace { display: flex; width: 100%; align-items: center; }
 .detail-video-trace .art-pulse { width: 50%; max-height: none; transform: scaleY(1.45); }
@@ -190,10 +192,11 @@
   height: auto;
   aspect-ratio: 1;
   background: var(--accent);
+  color: var(--on-accent);
 }
-.project-video--detail .video-play:hover { background: #b72c21; }
+.project-video--detail .video-play:hover { background: var(--accent-hover); }
 .project-video--detail .video-play svg { width: 58%; height: 58%; }
-.project-video--detail .video-caption { color: var(--background); }
+.project-video--detail .video-caption { color: white; }
 
 @media (max-width: 767px) {
   .video-caption { bottom: 10px; left: 12px; }

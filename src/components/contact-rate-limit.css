@@ -3,10 +3,10 @@
   gap: 5px;
   margin-bottom: 12px;
   padding: 10px 12px;
-  border: 1px solid #e4c686;
+  border: 1px solid light-dark(#e4c686, #8b6938);
   border-radius: var(--button-radius);
-  background: #fff5dc;
-  color: #62420b;
+  background: light-dark(#fff5dc, #352819);
+  color: light-dark(#62420b, #f4d6a0);
   font-size: .875rem;
 }
 .contact-rate-limit [role="status"] p:first-child {

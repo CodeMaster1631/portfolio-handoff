@@ -15,14 +15,14 @@
 
 .contact-topic .badge {
   min-height: 44px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   background: var(--background);
   cursor: pointer;
 }
 
 .contact-topic input:focus-visible + .badge { outline: 2px solid var(--accent); outline-offset: 2px; }
 .contact-topic input:not(:disabled) + .badge:hover { border-color: var(--accent); }
-.contact-topic input:checked + .badge { background: var(--accent); border-color: var(--accent); color: var(--background); }
+.contact-topic input:checked + .badge { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .contact-topic input:disabled + .badge { cursor: default; }
 
 .contact-fields { display: grid; gap: clamp(14px, 1.8vw, 24px); margin-bottom: clamp(16px, 2vw, 28px); }
@@ -40,7 +40,7 @@
   padding: 9px 12px;
   color: var(--ink);
   background: var(--background);
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   border-radius: var(--button-radius);
 }
 
@@ -48,14 +48,14 @@
 .form-field input::placeholder, .form-field textarea::placeholder { color: var(--muted); }
 .contact-form fieldset[aria-busy="false"] .form-field :disabled { background: var(--surface); }
 .form-field [aria-invalid] { border-color: var(--accent); }
-.field-error { margin-top: 5px; color: #ae2b20; font-size: .875rem; }
+.field-error { margin-top: 5px; color: light-dark(#ae2b20, #ffa397); font-size: .875rem; }
 .form-notice { margin-top: 12px; color: var(--muted); font-size: .875rem; }
 .contact-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .contact-submit[data-sending="false"] .button.primary:disabled { background: var(--border); color: var(--muted); }
 .contact-submit[data-sending="true"] .button {
-  background: #a96159;
+  background: light-dark(#a96159, #d2877f);
   opacity: 1;
-  color: var(--background);
+  color: var(--on-accent);
   cursor: progress;
 }
 
@@ -85,7 +85,7 @@
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 0 12px var(--tint);
-  color: var(--background);
+  color: var(--on-accent);
 }
 
 .contact-success-mark span { position: absolute; inset: 0; }
@@ -117,7 +117,7 @@
   border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--tint));
   border-radius: var(--button-radius);
   background: var(--tint);
-  color: #962b23;
+  color: light-dark(#962b23, #ffa397);
   font-size: .9375rem;
 }
 

@@ -3,6 +3,7 @@
 import { LoaderCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { contactTurnstileAction } from "@/lib/contact-fields";
+import { getTheme } from "@/lib/theme";
 
 export type TurnstileVerification = { token: string | null; error?: string };
 
@@ -10,7 +11,7 @@ type TurnstileOptions = {
   sitekey: string;
   action: string;
   appearance: "interaction-only";
-  theme: "light";
+  theme: "light" | "dark";
   size: "normal" | "compact";
   "response-field": false;
   "refresh-expired": "auto";
@@ -104,7 +105,7 @@ export function ContactTurnstile({ siteKey, pending, onVerification }: {
         sitekey: siteKey,
         action: contactTurnstileAction,
         appearance: "interaction-only",
-        theme: "light",
+        theme: getTheme(),
         size: container.clientWidth >= 300 ? "normal" : "compact",
         "response-field": false,
         "refresh-expired": "auto",

@@ -7,6 +7,7 @@ import { StickyHeader } from "@/components/sticky-header";
 import { profile } from "@/content/profile";
 import { homeDescription, homeTitle } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-config";
+import { themeInitialization } from "@/lib/theme";
 import "./globals.css";
 
 const siteUrl = getSiteUrl();
@@ -21,8 +22,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: themeInitialization }} />
         <a href={`#${mainContentId}`} className="skip-link">Skip to content</a>
         <StickyHeader><SiteHeader /></StickyHeader>
         <main id={mainContentId} tabIndex={-1}>{children}</main>

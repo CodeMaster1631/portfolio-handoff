@@ -1,12 +1,17 @@
-/* Portfolio design values from design-tokens.json. */
+/* Light colors, typography, and layout follow design-tokens.json. */
 :root {
-  --accent: #D83B2D;
-  --ink: #181818;
-  --muted: #626262;
-  --background: #FFFFFF;
-  --surface: #F7F7F5;
-  --border: #E6E6E3;
-  --tint: #FCEDEA;
+  color-scheme: light dark;
+  --accent: light-dark(#D83B2D, #FF8275);
+  --accent-hover: light-dark(#B72C21, #FFA395);
+  --on-accent: light-dark(#FFFFFF, #221310);
+  --ink: light-dark(#181818, #F4F1EE);
+  --muted: light-dark(#626262, #B8AFAA);
+  --background: light-dark(#FFFFFF, #161514);
+  --surface: light-dark(#F7F7F5, #211F1E);
+  --border: light-dark(#E6E6E3, #3D3734);
+  --control-border: light-dark(#E6E6E3, #796E68);
+  --tint: light-dark(#FCEDEA, #38221F);
+  --logo-matte: light-dark(transparent, #F4F1EE);
   --body-font: -apple-system, BlinkMacSystemFont, "Inter Variable", Inter, "Adwaita Sans", sans-serif;
   --content-width: 1200px;
   --mobile-margin: 24px;
@@ -16,3 +21,6 @@
   --cover-radius: 12px;
   --video-ratio: 16 / 9;
 }
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

@@ -45,7 +45,7 @@
   padding: clamp(16px, 3.4vw, 48px);
   border: 1px solid var(--border);
   border-radius: var(--cover-radius);
-  background: #fff;
+  background: var(--background);
 }
 
 @media (max-width: 767px) {
