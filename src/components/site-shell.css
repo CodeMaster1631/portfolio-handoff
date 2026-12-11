@@ -50,6 +50,8 @@
   cursor: pointer;
 }
 
+.menu-toggle { background: var(--background); }
+
 .theme-toggle:hover,
 .menu-toggle:hover { background: var(--surface); border-color: var(--muted); }
 
@@ -89,12 +91,9 @@
 }
 
 @media (max-width: 767px) {
-  .site-header .mobile-menu { transition: opacity 240ms ease-out, visibility 0s; }
   body:has([data-floating-navigation][data-visible="true"]) .site-header .mobile-menu {
     visibility: hidden;
-    opacity: 0;
     pointer-events: none;
-    transition-delay: 0s, 240ms;
   }
 }
 
