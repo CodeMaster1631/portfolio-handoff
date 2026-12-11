@@ -1,5 +1,6 @@
 "use client";
 
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -32,6 +33,8 @@ export function MobileNavigation({ links }: { links: readonly { label: string; h
     };
   }, [open]);
 
+  const Icon = open ? X : Menu;
+
   return (
     <div className="mobile-menu" ref={container}>
       <button
@@ -43,7 +46,7 @@ export function MobileNavigation({ links }: { links: readonly { label: string; h
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
-        <span aria-hidden="true">{open ? "×" : "☰"}</span>
+        <Icon size={19} aria-hidden="true" />
       </button>
       <nav aria-label="Main navigation" id="mobile-nav" hidden={!open}>
         {links.map(({ label, href }) => (

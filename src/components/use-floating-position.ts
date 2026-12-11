@@ -1,22 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
 
 type Point = { x: number; y: number };
-type Bounds = { width: number; height: number };
+type Bounds = { width: number; height: number; buttonSize: number };
 
-const storageKey = "portfolio-floating-navigation-position";
-export const ballSize = 56;
 const dragThreshold = 5;
 const keyboardStep = 24;
-const emptyBounds: Bounds = { width: 0, height: 0 };
+const emptyBounds: Bounds = { width: 0, height: 0, buttonSize: 0 };
 
 function clamp(value: number, max: number) {
   return Math.max(0, Math.min(value, max));
 }
 
 function travelArea(bounds: Bounds) {
-  return { x: Math.max(0, bounds.width - ballSize), y: Math.max(0, bounds.height - ballSize) };
+  return { x: Math.max(0, bounds.width - bounds.buttonSize), y: Math.max(0, bounds.height - bounds.buttonSize) };
 }
 
 function constrain(point: Point, bounds: Bounds) {
@@ -24,20 +22,7 @@ function constrain(point: Point, bounds: Bounds) {
   return { x: clamp(point.x, travel.x), y: clamp(point.y, travel.y) };
 }
 
-function readSavedPosition(): Point | null {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) ?? "null");
-    if (typeof saved?.x === "number" && typeof saved?.y === "number" &&
-      Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
-      return { x: clamp(saved.x, 1), y: clamp(saved.y, 1) };
-    }
-  } catch {
-    // The ball can still be moved if browser storage is unavailable.
-  }
-  return null;
-}
-
-export function useFloatingPosition(onDragStart: () => void) {
+export function useFloatingPosition(toggle: RefObject<HTMLButtonElement | null>, onDragStart: () => void) {
   const viewport = useRef<HTMLDivElement>(null);
   const preferredPosition = useRef<Point | null>(null);
   const defaultPosition = useRef<Point | null>(null);
@@ -50,21 +35,20 @@ export function useFloatingPosition(onDragStart: () => void) {
   const [dragging, setDragging] = useState(false);
 
   useEffect(() => {
-    preferredPosition.current = readSavedPosition();
+    const headerToggle = document.querySelector(".site-header .menu-toggle");
 
     function measurePosition() {
       const area = viewport.current?.getBoundingClientRect();
-      if (!area?.width || !area.height) return;
-      const measured = { width: area.width, height: area.height };
+      const buttonSize = toggle.current?.offsetWidth;
+      if (!area?.width || !area.height || !buttonSize) return;
+      const measured = { width: area.width, height: area.height, buttonSize };
       const travel = travelArea(measured);
-      const rect = document.querySelector(".site-header .menu-toggle")?.getBoundingClientRect();
-      const fallback = { x: travel.x - 14, y: 12 };
-      if (rect?.width) {
-        fallback.x = rect.left + (rect.width - ballSize) / 2 - area.left;
-        fallback.y = rect.top + window.scrollY + (rect.height - ballSize) / 2 - area.top;
-      }
+      const rect = headerToggle?.getBoundingClientRect();
+      const anchor = rect?.width
+        ? { x: rect.left - area.left, y: rect.top + window.scrollY - area.top }
+        : { x: travel.x - 14, y: 12 };
 
-      defaultPosition.current = constrain(fallback, measured);
+      defaultPosition.current = constrain(anchor, measured);
       const preferred = preferredPosition.current;
       const next = preferred ? { x: preferred.x * travel.x, y: preferred.y * travel.y } : defaultPosition.current;
       currentPosition.current = next;
@@ -76,12 +60,23 @@ export function useFloatingPosition(onDragStart: () => void) {
     const initialFrame = window.requestAnimationFrame(measurePosition);
     const areaObserver = new ResizeObserver(measurePosition);
     if (viewport.current) areaObserver.observe(viewport.current);
+    if (headerToggle) areaObserver.observe(headerToggle);
     window.addEventListener("resize", measurePosition);
     return () => {
       window.cancelAnimationFrame(initialFrame);
       areaObserver.disconnect();
       window.removeEventListener("resize", measurePosition);
     };
+  }, [toggle]);
+
+  const resetPosition = useCallback(() => {
+    const anchor = defaultPosition.current;
+    if (!anchor) return;
+    preferredPosition.current = null;
+    drag.current = null;
+    setDragging(false);
+    currentPosition.current = anchor;
+    setPosition(anchor);
   }, []);
 
   function updatePosition(point: Point) {
@@ -94,13 +89,7 @@ export function useFloatingPosition(onDragStart: () => void) {
     const point = currentPosition.current;
     if (!point) return;
     const travel = travelArea(currentBounds.current);
-    const preferred = { x: travel.x ? point.x / travel.x : 0, y: travel.y ? point.y / travel.y : 0 };
-    preferredPosition.current = preferred;
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(preferred));
-    } catch {
-      // Keep the in-memory position if writing to browser storage fails.
-    }
+    preferredPosition.current = { x: travel.x ? point.x / travel.x : 0, y: travel.y ? point.y / travel.y : 0 };
   }
 
   function startPointer(event: PointerEvent<HTMLButtonElement>) {
@@ -146,13 +135,7 @@ export function useFloatingPosition(onDragStart: () => void) {
     if (event.shiftKey && event.key === "Home" && defaultPosition.current) {
       event.preventDefault();
       onDragStart();
-      updatePosition(defaultPosition.current);
-      preferredPosition.current = null;
-      try {
-        localStorage.removeItem(storageKey);
-      } catch {
-        // The current position still resets when browser storage is unavailable.
-      }
+      resetPosition();
       return;
     }
     const offsets: Record<string, Point> = {
@@ -177,7 +160,7 @@ export function useFloatingPosition(onDragStart: () => void) {
   }
 
   return {
-    viewport, position, bounds, dragging, canToggle,
+    viewport, position, bounds, dragging, resetPosition, canToggle,
     pointerHandlers: {
       onPointerDown: startPointer,
       onPointerMove: movePointer,

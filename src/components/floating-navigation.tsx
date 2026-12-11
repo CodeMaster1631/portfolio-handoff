@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { sectionNavigation } from "@/content/navigation";
-import { ballSize, useFloatingPosition } from "./use-floating-position";
+import { useFloatingPosition } from "./use-floating-position";
 import styles from "./floating-navigation.module.css";
 
 const cardWidth = 230;
@@ -44,28 +44,34 @@ function FloatingNavigationControls({ pathname, rememberDestination, scrollToDes
   const container = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const navigationId = useId();
-  const { viewport, position, bounds, dragging, canToggle, pointerHandlers } = useFloatingPosition(() => setOpen(false));
+  const { viewport, position, bounds, dragging, resetPosition, canToggle, pointerHandlers } =
+    useFloatingPosition(toggle, () => setOpen(false));
   const currentSection = pathname === "/work" || pathname.startsWith("/work/") ? "my-work" : activeSection;
 
   useEffect(() => {
-    const header = document.querySelector<HTMLElement>(".site-header");
-    const mobile = window.matchMedia("(max-width: 767px)");
-    function updateVisibility() {
-      const revealAt = header ? header.offsetHeight / 3 : 32;
-      const scrolled = mobile.matches && window.scrollY >= revealAt;
-      setVisible(scrolled);
-      if (!scrolled) setOpen(false);
-    }
+    const header = document.querySelector(".site-header-bar");
+    if (!header) return;
 
-    const initialFrame = window.requestAnimationFrame(updateVisibility);
+    const mobile = window.matchMedia("(max-width: 767px)");
+    const updateVisibility = () => {
+      const showFloating = mobile.matches && header.getBoundingClientRect().bottom <= 0;
+      setVisible(showFloating);
+      if (!showFloating) {
+        setOpen(false);
+        resetPosition();
+      }
+    };
+
+    const headerObserver = new ResizeObserver(updateVisibility);
+    headerObserver.observe(header);
     window.addEventListener("scroll", updateVisibility, { passive: true });
     mobile.addEventListener("change", updateVisibility);
     return () => {
-      window.cancelAnimationFrame(initialFrame);
+      headerObserver.disconnect();
       window.removeEventListener("scroll", updateVisibility);
       mobile.removeEventListener("change", updateVisibility);
     };
-  }, []);
+  }, [resetPosition]);
 
   useEffect(() => {
     if (pathname !== "/" || !("IntersectionObserver" in window)) return;
@@ -143,11 +149,12 @@ function FloatingNavigationControls({ pathname, rememberDestination, scrollToDes
   const width = Math.min(cardWidth, bounds.width);
   const x = position?.x ?? 0;
   const y = position?.y ?? 0;
-  const roomBelow = bounds.height - y - ballSize - cardGap;
+  const roomBelow = bounds.height - y - bounds.buttonSize - cardGap;
   const roomAbove = y - cardGap;
   const opensBelow = roomBelow >= cardHeight || roomBelow >= roomAbove;
-  const cardLeft = Math.min(Math.max(0, x + ballSize - width), bounds.width - width) - x;
+  const cardLeft = Math.min(Math.max(0, x + bounds.buttonSize - width), bounds.width - width) - x;
   const ready = visible && position !== null;
+  const Icon = open ? X : Menu;
 
   return (
     <div ref={viewport} className={styles.viewport}>
@@ -156,14 +163,13 @@ function FloatingNavigationControls({ pathname, rememberDestination, scrollToDes
         onBlur={(event) => {
           if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
         }}>
-        <button ref={toggle} type="button" className={styles.toggle}
+        <button ref={toggle} type="button" className={`menu-toggle ${styles.toggle}`}
           aria-label={open ? "Close floating navigation" : "Open floating navigation"}
           aria-controls={navigationId} aria-expanded={open} aria-describedby={`${navigationId}-help`}
           {...pointerHandlers} onClick={(event) => {
             if (canToggle(event.detail)) setOpen((expanded) => !expanded);
           }}>
-          <Menu className={styles.menuIcon} size={24} aria-hidden="true" />
-          <X className={styles.closeIcon} size={24} aria-hidden="true" />
+          <Icon size={19} aria-hidden="true" />
         </button>
         <span className="sr-only" id={`${navigationId}-help`}>
           Drag or use the arrow keys to move this button. Press Shift and Home to return it to the top right.

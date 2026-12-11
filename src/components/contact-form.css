@@ -1,5 +1,5 @@
 .contact-form-heading { margin-bottom: clamp(18px, 2.2vw, 30px); }
-.contact-form-heading h3 { font-size: clamp(1.375rem, 2.2vw, 1.875rem); font-weight: 720; line-height: 1.2; }
+.contact-form-heading h3 { font-size: var(--contact-column-heading-size, clamp(1.375rem, 2.2vw, 1.875rem)); font-weight: 720; line-height: 1.2; }
 .contact-form-heading p { margin-top: 6px; color: var(--muted); }
 .contact-form fieldset { min-width: 0; }
 
@@ -45,6 +45,14 @@
 }
 
 .form-field textarea { min-height: 124px; resize: vertical; }
+
+@media (min-width: 1024px) {
+  .contact-form-heading p { font-size: 1.125rem; }
+  .contact-topics legend, .form-field label { font-size: .875rem; }
+  .form-field { gap: 8px; }
+  .form-field input, .form-field textarea { padding: 10px 14px; }
+}
+
 .form-field input::placeholder, .form-field textarea::placeholder { color: var(--muted); }
 .contact-form fieldset[aria-busy="false"] .form-field :disabled { background: var(--surface); }
 .form-field [aria-invalid] { border-color: var(--accent); }
