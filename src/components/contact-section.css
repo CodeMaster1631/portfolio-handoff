@@ -1,3 +1,5 @@
+.contact-header { margin-bottom: clamp(24px, 3.5vw, 40px); }
+
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -5,16 +7,20 @@
   gap: clamp(24px, 3.5vw, 52px);
 }
 
-.contact-copy { padding-top: clamp(0px, 1.5vw, 18px); }
-
-.contact-eyebrow, .contact-direct h3 {
-  font: .8125rem/1.4 var(--body-font);
-  text-transform: uppercase;
+.contact-invitation {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 670;
+  line-height: 1.25;
+  letter-spacing: -.025em;
 }
 
-.contact-eyebrow { color: var(--accent); }
-.contact-copy .section-title { margin-top: 18px; font-size: clamp(2.625rem, 5.1vw, 4.5rem); }
-.contact-copy .section-intro { max-width: 37ch; margin-top: clamp(14px, 3vw, 32px); }
+.contact-invitation span {
+  display: block;
+  margin-top: 8px;
+  color: var(--accent);
+}
+
+.contact-copy .section-intro { max-width: 37ch; }
 
 .contact-direct {
   margin-top: clamp(20px, 3.5vw, 34px);
@@ -22,18 +28,23 @@
   border-top: 1px solid var(--border);
 }
 
-.contact-direct h3 { color: var(--muted); }
+.contact-direct h3 {
+  color: var(--muted);
+  font: .8125rem/1.4 var(--body-font);
+  text-transform: uppercase;
+}
 .contact-direct .inline-links { color: var(--accent); }
 
 .contact-details { margin-top: 9px; font-style: normal; }
 
-.contact-details > * {
+.contact-details > a {
   display: flex;
   width: fit-content;
   max-width: 100%;
   min-height: 44px;
   align-items: center;
   gap: 10px;
+  font-size: 1.125rem;
   overflow-wrap: anywhere;
 }
 
@@ -46,6 +57,35 @@
   border: 1px solid var(--border);
   border-radius: var(--cover-radius);
   background: var(--background);
+  box-shadow: 0 6px 22px light-dark(rgb(24 24 24 / .1), rgb(255 255 255 / .08));
+}
+
+@media (min-width: 1024px) {
+  .contact-grid {
+    --contact-column-inset: clamp(28px, 2.8vw, 40px);
+    --contact-column-heading-size: clamp(1.5rem, 2.4vw, 2rem);
+  }
+
+  .contact-panel { padding: var(--contact-column-inset); }
+
+  .contact-copy {
+    padding-block: var(--contact-column-inset);
+    padding-inline-end: 16px;
+  }
+
+  .contact-invitation { font-size: var(--contact-column-heading-size); }
+  .contact-invitation span { margin-top: 14px; }
+
+  .contact-copy .section-intro { margin-top: 22px; }
+
+  .contact-direct {
+    margin-top: 52px;
+    padding-top: 40px;
+  }
+
+  .contact-direct h3 { font-size: 1.25rem; }
+
+  .contact-details { margin-top: 16px; }
 }
 
 @media (max-width: 767px) {
