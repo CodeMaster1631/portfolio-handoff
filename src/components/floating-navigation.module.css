@@ -20,8 +20,8 @@
 }
 
 .toggle {
-  box-shadow: 0 8px 20px light-dark(rgb(24 24 24 / .22), rgb(0 0 0 / .6)),
-    0 2px 6px light-dark(rgb(24 24 24 / .12), rgb(0 0 0 / .35));
+  box-shadow: 0 8px 20px light-dark(rgb(24 24 24 / .22), rgb(255 255 255 / .2)),
+    0 2px 6px light-dark(rgb(24 24 24 / .12), rgb(255 255 255 / .12));
   touch-action: none;
   user-select: none;
 }
